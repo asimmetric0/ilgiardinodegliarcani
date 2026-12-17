@@ -1,0 +1,1048 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Il giardino degli arcani</title>
+<meta name="description" content="Letture dei tarocchi guidate passo passo, con i significati dritti e rovesci di tutte le 78 carte Rider-Waite, le chiavi di lettura e un diario.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Arcani">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#f3e0d5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1d0c16" media="(prefers-color-scheme: dark)">
+<meta name="claude:search" content="Un'app in italiano per leggere i tarocchi con una guida passo passo: scrivi la domanda, scegli lo schema, mescola, pesca e rivela le carte, poi leggi la sintesi e salvala nel diario. Contiene tutte le 78 carte del mazzo Rider-Waite con significati dritti e rovesciati, simbologia, amore, lavoro e corrispondenze, più le chiavi di lettura. Stile art nouveau con ferro battuto e ricamo a punto croce, nei toni rosa antico, prugna e verde oliva.">
+<link rel="preload" href="fonts/almendra-700i-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/spectral-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f3e0d5,#1d0c16);--paper:light-dark(#fbf0e8,#2a1320);--paper2:light-dark(#f7e7de,#341a2b);
+--ink:light-dark(#3d1127,#f5e5db);--soft:light-dark(#75445a,#d8b8c0);--line:light-dark(#e4c4b8,#4d2a3c);
+--plum:light-dark(#6b1f45,#eaa3bb);--acc:light-dark(#a92b63,#f291b8);--olive:light-dark(#66642e,#bdb975);
+--velvet:light-dark(#5a1a3b,#3a0f27);--velvet2:light-dark(#7d2c55,#561a3b);
+--chip:light-dark(#f2d6d1,#4a2236);--sage:light-dark(#ece5c6,#38321d);--sagei:light-dark(#4b491c,#ebe5bb);
+--cream:#f4e6d1;--olive2:#a29f5b;--star:#c3397a;
+--c-m:var(--plum);--c-w:#c47a52;--c-c:#b07aa8;--c-s:#9b8b86;--c-p:#7d7b3b;
+--f-d:"Almendra",Georgia,serif;--f-b:"Spectral",Georgia,serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background-color:var(--bg);background-image:var(--grain);color:var(--ink);font:17px/1.6 var(--f-b);overflow-x:clip}
+img{max-width:100%}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+button{font:inherit}
+.strip{height:14px;background-color:var(--olive2);background-image:var(--tile-star);background-size:28px 28px;background-position:center}
+
+/* header */
+header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 20px;padding:14px max(4vw,16px)}
+.logo{display:flex;align-items:center;gap:12px;font:italic 700 clamp(26px,3.2vw,38px)/1.05 var(--f-d);color:var(--plum);text-decoration:none}
+.logo svg{width:40px;height:40px;flex:none}
+nav{display:flex;flex-wrap:wrap;gap:4px}
+nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;color:var(--ink);text-decoration:none;font-weight:500;border:1.5px solid transparent}
+nav a:hover{border-color:var(--line)}
+nav a[aria-current=page]{background:var(--plum);color:var(--paper)}
+@media(max-width:560px){nav{gap:0;flex-wrap:nowrap;width:100%;justify-content:space-between}nav a{padding:0 10px;font-size:15px;white-space:nowrap}nav .lg{display:none}}
+
+/* lettura */
+.reading{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:clamp(16px,2.4vw,32px);padding:4px max(4vw,16px) 48px;max-width:1440px;margin:0 auto;align-items:start}
+.tavolo{position:relative;background:radial-gradient(120% 70% at 50% 0%,var(--velvet2),var(--velvet) 62%);border-radius:30px 30px 12px 12px;padding:clamp(76px,11vw,132px) clamp(12px,2.4vw,30px) 58px;color:var(--cream);min-height:min(80vh,740px);display:flex;flex-direction:column;align-items:center;gap:26px;overflow:hidden;box-shadow:0 22px 44px -26px rgba(60,10,35,.6)}
+.tavolo.stick{position:sticky;top:12px}
+@media(max-width:960px){.reading{grid-template-columns:minmax(0,1fr)}.tavolo{min-height:0}}
+.gate{position:absolute;top:10px;left:2%;width:96%;height:clamp(66px,10.4vw,124px);pointer-events:none}
+.lace{position:absolute;left:0;right:0;bottom:0;height:26px;background-image:var(--lace);background-size:40px 26px;background-repeat:repeat-x;pointer-events:none}
+.spark{position:absolute;width:20px;height:20px;fill:var(--cream);opacity:.75;pointer-events:none}
+.spreadwrap{width:100%;display:flex;justify-content:center}
+.spread{position:relative;flex:none}
+.slot{position:absolute;padding:0;border:0;background:none;color:inherit;cursor:pointer;perspective:1000px;border-radius:7%/4%}
+.slot.cross{transform:rotate(90deg);z-index:2}
+.ph{position:absolute;inset:0;border:1.5px dashed rgba(244,230,209,.6);border-radius:7%/4%;background:rgba(244,230,209,.05)}
+.c3d{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.3,.7,.3,1)}
+.c3d.up{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:7%/4%;overflow:hidden;box-shadow:0 6px 14px -6px rgba(0,0,0,.5)}
+.front{transform:rotateY(180deg);background:#fbf6ee}
+.front img{width:100%;height:100%;object-fit:cover;display:block}
+.rev .front img{transform:rotate(180deg)}
+.num{position:absolute;top:-10px;left:-10px;width:26px;height:26px;border-radius:50%;background:var(--cream);color:#5a1a3b;font:700 14px/26px var(--f-b);text-align:center;z-index:3}
+.lab{position:absolute;top:calc(100% + 6px);left:50%;transform:translateX(-50%);width:160%;text-align:center;font-size:13.5px;line-height:1.2;color:var(--cream)}
+.compact .lab,.slot.cross .lab{display:none}
+.slot.cur .face,.slot.cur .ph{outline:3px solid #f3a5b8;outline-offset:3px}
+.slot.next .back{box-shadow:0 0 0 3px #f3a5b8,0 0 22px 4px rgba(243,165,184,.45)}
+
+.back{background-color:var(--olive2);background-image:var(--tile-star);background-size:var(--ts,22px) var(--ts,22px);background-position:center;border:2px solid var(--cream);box-shadow:inset 0 0 0 3px var(--olive2),inset 0 0 0 4px var(--cream)}
+.back::after{content:"";position:absolute;left:50%;top:50%;width:38%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,var(--cream) 0 20%,var(--star) 21% 33%,var(--cream) 34% 43%,transparent 44%)}
+
+.deckzone{display:flex;flex-direction:column;align-items:center;gap:14px;width:100%}
+.stack{position:relative;width:86px;height:147px;flex:none}
+.stack .b,.pile .b{position:absolute;inset:0;border-radius:6px}
+.stack .b:nth-child(1){transform:translate(-5px,5px) rotate(-4deg)}
+.stack .b:nth-child(2){transform:translate(4px,3px) rotate(3deg)}
+.stack .b:nth-child(3){transform:translate(-2px,1px) rotate(-1.5deg)}
+.stack .b:nth-child(5){transform:translate(1px,-1px) rotate(1deg)}
+.shuffling .b:nth-child(odd){animation:riffL .9s ease-in-out}
+.shuffling .b:nth-child(even){animation:riffR .9s ease-in-out}
+@keyframes riffL{45%{transform:translate(-62px,-8px) rotate(-14deg)}}
+@keyframes riffR{45%{transform:translate(62px,-8px) rotate(14deg)}}
+.tcap{font-size:15px;color:var(--cream);text-align:center;margin:0;max-width:46ch}
+.trow{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.tbtn{min-height:46px;padding:0 20px;border-radius:999px;border:1.5px solid var(--cream);background:transparent;color:var(--cream);font-weight:600;font-size:16px;cursor:pointer}
+.tbtn.pri{background:var(--cream);color:#5a1a3b}
+.tbtn:disabled{opacity:.45;cursor:not-allowed}
+.piles{display:flex;gap:clamp(18px,5vw,40px);justify-content:center}
+.pile{position:relative;width:72px;height:123px;border:0;padding:0;background:none;cursor:pointer;transition:transform .2s;border-radius:6px}
+.pile:hover{transform:translateY(-8px)}
+.pile .b:nth-child(1){transform:translate(-3px,3px) rotate(-3deg)}
+.pile .b:nth-child(2){transform:rotate(2deg)}
+.fan{display:flex;flex-wrap:wrap;justify-content:center;padding:4px 0 30px 24px;width:100%}
+.fc{position:relative;width:44px;height:75px;margin:0 0 -30px -24px;padding:0;border-radius:5px;cursor:pointer;transform:rotate(var(--r));transition:transform .15s;--ts:12px;border-width:1.5px}
+.fc:hover,.fc:focus-visible{transform:translateY(-12px) rotate(var(--r));z-index:4}
+.fc.taken{visibility:hidden}
+.fly{position:fixed;z-index:60;pointer-events:none;border-radius:5px;--ts:12px}
+
+/* pannello guida */
+.guida{background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:clamp(18px,2.4vw,30px)}
+.guida .orn{width:132px;color:var(--rose,#d4828f);margin:0 0 10px}
+.steps{display:flex;flex-wrap:wrap;gap:4px 14px;margin:0 0 6px;padding:0;list-style:none;font-size:14px;color:var(--soft)}
+.steps li{display:flex;align-items:center;gap:6px}
+.steps li::before{content:"";width:9px;height:9px;border-radius:50%;border:1.5px solid currentColor}
+.steps li.done::before{background:currentColor}
+.steps li.on{color:var(--acc);font-weight:600}
+.steps li.on::before{background:var(--acc);border-color:var(--acc)}
+.guida h2{font:700 clamp(28px,3vw,38px)/1.05 var(--f-d);color:var(--plum);margin:10px 0 12px}
+.guida h3{font:700 22px/1.15 var(--f-d);color:var(--plum);margin:24px 0 8px}
+.guida p{margin:0 0 12px}
+.lbl{display:block;font-weight:600;font-size:15px;margin:18px 0 8px;color:var(--plum)}
+textarea,input[type=search],select{width:100%;font:16px/1.5 var(--f-b);color:var(--ink);background:var(--paper2);border:1.5px solid var(--line);border-radius:14px;padding:11px 14px}
+select{min-height:46px}
+textarea{min-height:96px;resize:vertical}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chip{min-height:44px;padding:8px 14px;border-radius:14px;border:1.5px dashed var(--line);background:transparent;color:var(--ink);font-size:15px;line-height:1.3;text-align:left;cursor:pointer}
+.chip:hover{border-color:var(--rose,#d4828f)}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg label{position:relative;display:inline-flex}
+.seg input,.opt input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer;z-index:1}
+.seg span{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);font-size:16px}
+.seg input:checked+span{background:var(--olive);border-color:var(--olive);color:var(--paper)}
+.seg input:focus-visible+span,.opt input:focus-visible+.oc{outline:3px solid var(--acc);outline-offset:2px}
+.opts{display:grid;gap:8px}
+.opt{position:relative;display:block}
+.oc{display:flex;gap:14px;align-items:center;padding:12px 14px;border:1.5px solid var(--line);border-radius:16px;background:var(--paper2)}
+.oc b{font:700 19px/1.15 var(--f-d);color:var(--plum)}
+.oc small{display:block;font-size:14px;color:var(--soft);line-height:1.4;margin-top:3px}
+.opt input:checked+.oc{border-color:var(--plum);box-shadow:inset 0 0 0 1.5px var(--plum)}
+.mini{width:64px;height:44px;flex:none;fill:var(--rose,#d4828f)}
+.tag{font:500 13px var(--f-b);background:var(--olive);color:var(--paper);padding:2px 9px;border-radius:999px;margin-left:6px;white-space:nowrap;vertical-align:2px}
+.sw{display:flex;align-items:center;gap:12px;min-height:44px;cursor:pointer}
+.sw input{appearance:none;-webkit-appearance:none;width:48px;height:28px;border-radius:999px;background:var(--line);position:relative;margin:0;flex:none;cursor:pointer;transition:background .2s}
+.sw input::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:var(--paper);transition:transform .2s}
+.sw input:checked{background:var(--olive)}
+.sw input:checked::after{transform:translateX(20px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border-radius:999px;border:1.5px solid var(--plum);background:transparent;color:var(--plum);font-weight:600;font-size:16px;cursor:pointer;text-decoration:none}
+.btn.pri{background:var(--plum);color:var(--paper)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:18px}
+.count{font-size:15px;color:var(--soft)}
+.qrecap{font:italic 400 20px/1.35 var(--f-d);color:var(--plum);margin:4px 0 14px}
+.howto{padding-left:1.2em;margin:0}.howto li{margin-bottom:8px}
+.checklist{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:6px}
+.checklist li{display:flex;gap:10px;align-items:baseline;font-size:16px}
+.checklist i{font-style:normal;display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;border:1.5px solid var(--line);font-size:13px;flex:none}
+.checklist .ok i{background:var(--olive);border-color:var(--olive);color:var(--paper)}
+.pick{display:grid;gap:8px;padding:12px 0;border-top:1px solid var(--line)}
+.pick label:first-child{font-weight:600}
+.nb{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--plum);color:var(--paper);font-size:14px;margin-right:8px}
+.posk{font-size:15px;color:var(--soft);margin:0 0 4px!important}
+.posk b{color:var(--acc)}
+.cardhead{display:grid;grid-template-columns:78px minmax(0,1fr);gap:16px;align-items:center;margin:14px 0 12px}
+.cardhead img{width:78px;border-radius:6px;box-shadow:0 6px 14px -8px rgba(60,10,35,.6)}
+img.rev{transform:rotate(180deg)}
+.cardhead h3{font:700 clamp(25px,2.6vw,31px)/1.05 var(--f-d);color:var(--plum);margin:0 0 6px}
+.or{font-size:15px;color:var(--soft);margin:0!important}
+.or b{color:var(--acc)}
+.kw{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0;margin:0 0 12px}
+.kw li{font-size:14px;line-height:1.3;padding:4px 10px;border-radius:999px;background:var(--chip)}
+.cons{margin:14px 0;padding:12px 16px;border-radius:14px;background:var(--sage);font:italic 400 19px/1.35 var(--f-d);color:var(--sagei)}
+.nota{font-size:15.5px;color:var(--soft);font-style:italic}
+.ask b{color:var(--plum)}
+.racconto{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.rc{display:grid;grid-template-columns:46px minmax(0,1fr);gap:12px;align-items:center;width:100%;text-align:left;background:var(--paper2);border:1px solid var(--line);border-radius:14px;padding:8px 12px;color:inherit;cursor:pointer}
+.rc img{width:46px;border-radius:4px}
+.rc em{display:block;font-style:normal;font-size:14px;color:var(--soft)}
+.rc strong{font:700 19px/1.15 var(--f-d);color:var(--plum)}
+.rc small{display:block;font-size:14px;color:var(--soft);line-height:1.35;margin-top:2px}
+.bars{display:grid;gap:8px;margin:8px 0 4px}
+.bar{display:grid;grid-template-columns:8.2em minmax(0,1fr) 1.6em;align-items:center;gap:10px;font-size:15px}
+.bar i{display:block;height:14px;border-radius:8px;background:var(--chip)}
+.bar i b{display:block;height:100%;border-radius:8px;min-width:0}
+.bar span:last-child{text-align:right;font-weight:600}
+.obs{padding:12px 0;border-top:1px solid var(--line)}
+.obs b{font:700 20px/1.2 var(--f-d);color:var(--plum)}
+.obs p{margin:4px 0 0!important}
+.quint{display:grid;grid-template-columns:72px minmax(0,1fr);gap:16px;align-items:center;background:var(--velvet);color:var(--cream);border-radius:18px;padding:14px;margin:18px 0 6px;width:100%;text-align:left;border:0;cursor:pointer}
+.quint img{width:72px;border-radius:5px}
+.quint b{font:700 22px/1.1 var(--f-d);display:block;margin:2px 0 4px}
+.quint small{font-size:14px;opacity:.9}
+.quint .qp{display:block;font-size:15.5px}
+.refl{padding-left:1.2em;margin:0}.refl li{margin-bottom:6px}
+.copyfb{margin-top:12px;font-size:14px;min-height:160px}
+
+/* bande delle viste */
+.band{padding:clamp(28px,4vw,52px) max(4vw,16px) clamp(24px,3vw,40px)}
+.band .in{max-width:1240px;margin:0 auto}
+.band h1{font:700 clamp(36px,4.8vw,54px)/1.05 var(--f-d);margin:0 0 12px}
+.band p{max-width:70ch;margin:0 0 10px}
+.band.olive{background-color:#5f5d2a;color:#fbf0e3}
+.band.rose{background-color:#9e3f58;color:#fff6f1}
+.band.daisy{background-color:#cf7686;background-image:var(--tile-daisy);background-size:64px 64px}
+.band.daisy .pane{background:#6f2134;color:#fff4ee;border-radius:22px;padding:clamp(18px,3vw,30px);max-width:760px}
+.band .st{width:170px;color:inherit;opacity:.8;margin:0 0 14px}
+.wrap{max-width:1240px;margin:0 auto;padding:22px max(4vw,16px) 64px}
+
+/* mazzo */
+.tools{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:6px 0 22px}
+.tools input[type=search]{max-width:340px}
+.band .seg span{border-color:rgba(251,240,227,.45);color:#fbf0e3}
+.band .seg input:checked+span{background:#fbf0e3;color:#4b491c;border-color:#fbf0e3}
+.suitinfo{font-size:16.5px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:26px 18px}
+.cardbtn{display:flex;flex-direction:column;gap:6px;text-align:left;background:none;border:0;padding:0;color:inherit;cursor:pointer}
+.cardbtn img{width:100%;aspect-ratio:7/12;object-fit:cover;border-radius:8px;box-shadow:0 8px 16px -10px rgba(60,10,35,.6);transition:transform .2s;background:var(--chip)}
+.cardbtn:hover img{transform:translateY(-4px) rotate(-1deg)}
+.cardbtn b{font:700 18px/1.1 var(--f-d);color:var(--plum)}
+.cardbtn small{font-size:14px;color:var(--soft);line-height:1.35}
+.cnt{font-size:15px;color:var(--soft);margin:0 0 14px}
+
+/* scheda */
+dialog{border:0;padding:0;border-radius:26px;width:min(1000px,calc(100vw - 20px));max-width:none;max-height:calc(100dvh - 20px);background:var(--paper);color:var(--ink);overflow:auto;box-shadow:0 30px 80px -20px rgba(30,5,20,.7)}
+dialog::backdrop{background:rgba(40,8,26,.62)}
+.sch{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:clamp(18px,3vw,36px);padding:clamp(18px,3vw,34px)}
+@media(max-width:740px){.sch{grid-template-columns:minmax(0,1fr)}.sch figure{max-width:260px;margin:0 auto}}
+.sch figure{margin:0;align-self:start}
+.sch figure button{display:block;background:none;border:0;padding:0;cursor:pointer;width:100%}
+.sch figure img{width:100%;border-radius:12px;box-shadow:0 14px 30px -14px rgba(60,10,35,.7);transition:transform .6s cubic-bezier(.3,.7,.3,1);display:block}
+.sch figure.rev img{transform:rotate(180deg)}
+.sch figcaption{font-size:14px;color:var(--soft);text-align:center;margin-top:10px}
+.sch h2{font:700 clamp(32px,4vw,46px)/1.05 var(--f-d);color:var(--plum);margin:4px 0 4px}
+.sch .en{color:var(--soft);font-style:italic;margin:0 0 14px}
+.sch h4{font:700 20px/1.2 var(--f-d);color:var(--plum);margin:20px 0 6px}
+.sch p{margin:0 0 10px}
+.sub{font-size:15px;color:var(--soft);margin:0}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:4px 22px}
+.corr{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(140px,100%),1fr));gap:10px;margin:8px 0 0}
+.corr div{background:var(--paper2);border-radius:12px;padding:8px 12px}
+.corr dt{font-size:13.5px;color:var(--soft)}
+.corr dd{margin:0;font-weight:600}
+.x{position:sticky;top:10px;float:right;margin:10px 10px 0 0;width:46px;height:46px;border-radius:50%;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);font-size:26px;line-height:1;cursor:pointer;z-index:5}
+.orient{display:inline-flex;border:1.5px solid var(--plum);border-radius:999px;overflow:hidden;margin:2px 0 14px}
+.orient button{min-height:44px;padding:0 18px;border:0;background:transparent;color:var(--plum);font-weight:600;cursor:pointer}
+.orient button[aria-pressed=true]{background:var(--plum);color:var(--paper)}
+
+/* chiavi */
+.doc{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px) 64px}
+.toc{display:flex;flex-wrap:nowrap;gap:8px;padding:16px 0;overflow-x:auto}
+.toc a{flex:none;min-height:44px;display:inline-flex;align-items:center;padding:0 14px;border-radius:999px;background:var(--paper);border:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:15px}
+.doc section{padding:clamp(28px,4vw,52px) 0;border-bottom:1px solid var(--line)}
+.doc h2{font:700 clamp(30px,3.6vw,44px)/1.05 var(--f-d);color:var(--plum);margin:0 0 14px;max-width:26ch}
+.doc h3{font:700 24px/1.15 var(--f-d);color:var(--plum);margin:28px 0 10px}
+.doc p,.doc li{max-width:70ch}
+.doc .st{width:180px;color:var(--rose,#d4828f);margin:0 0 16px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;max-width:900px;margin:12px 0}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--plum);font-size:15px}
+.figures{display:flex;flex-wrap:wrap;gap:14px 40px;margin:14px 0 10px}
+.fig b{display:block;font:700 clamp(44px,6vw,64px)/1 var(--f-d);color:var(--acc)}
+.fig span{font-size:15px;color:var(--soft)}
+.strbar{display:flex;height:22px;border-radius:12px;overflow:hidden;max-width:900px;margin:4px 0 14px}
+.strbar i{display:block}
+.matto{display:grid;gap:0;margin-top:10px}
+.mrow{display:grid;grid-template-columns:minmax(0,14em) minmax(0,1fr);gap:18px;align-items:center;padding:18px 0;border-top:1px solid var(--line)}
+.mrow h3{margin:0 0 6px}
+.mrow p{font-size:15.5px;color:var(--soft);margin:0}
+.mcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:12px}
+.mcards button,.mzero button{background:none;border:0;padding:0;color:inherit;cursor:pointer;text-align:center}
+.mcards img,.mzero img{width:100%;border-radius:6px;box-shadow:0 6px 12px -8px rgba(60,10,35,.6)}
+.mcards span,.mzero span{display:block;font-size:14px;line-height:1.2;margin-top:6px}
+.mcards em,.mzero em{display:block;font-style:normal;font:700 16px var(--f-d);color:var(--plum)}
+.mzero{display:grid;grid-template-columns:110px minmax(0,1fr);gap:18px;align-items:center;padding:0 0 18px}
+@media(max-width:700px){.mrow{grid-template-columns:minmax(0,1fr)}}
+.four{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:16px;margin-top:18px}
+.suit{border-radius:20px;padding:20px;color:#fff}
+.suit h3{color:inherit;margin:0;font-size:30px}
+.suit .el{font:italic 700 20px var(--f-d);opacity:.9;margin:0 0 12px}
+.suit dl{margin:0;display:grid;gap:8px}
+.suit dt{font-size:13.5px;opacity:.85}
+.suit dd{margin:0;font-size:16px;line-height:1.4}
+.nums{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(210px,100%),1fr));gap:12px;margin-top:16px}
+.nums div{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.nums .n{font:700 40px/1 var(--f-d);color:var(--acc)}
+.nums b{display:block;font-size:17px;margin:6px 0 2px}
+.nums p{font-size:15px;margin:0;color:var(--soft)}
+.comb{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:24px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:clamp(16px,2.6vw,28px);margin-top:20px;max-width:900px}
+@media(max-width:700px){.comb{grid-template-columns:minmax(0,1fr)}}
+.comb .res{display:grid;grid-template-columns:96px minmax(0,1fr);gap:16px;align-items:center}
+.comb .res button{background:none;border:0;padding:0;cursor:pointer}
+.comb .res img{width:96px;border-radius:6px}
+.comb .f{font-size:15px;color:var(--soft);margin:0 0 4px}
+.comb strong{font:700 24px/1.1 var(--f-d);color:var(--plum)}
+.courts .suit{color:var(--ink);background:var(--paper);border:1px solid var(--line)}
+.courts .suit h3{color:var(--plum)}
+.rlist{list-style:none;padding:0;display:grid;gap:12px;margin:14px 0}
+.rlist li{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:12px 16px}
+.rlist b{font:700 19px var(--f-d);color:var(--plum);display:block}
+.dig{display:grid;gap:10px;margin:12px 0;max-width:760px}
+.dig div{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;background:var(--paper);border-radius:14px;padding:10px 14px}
+.el2{display:inline-flex;align-items:center;min-height:30px;padding:0 12px;border-radius:999px;color:#fff;font-size:15px;font-weight:600}
+.schemi{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(330px,100%),1fr));gap:16px;margin-top:16px}
+.schemi article{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:18px}
+.schemi header{display:flex;gap:14px;align-items:center;padding:0;margin-bottom:8px;justify-content:flex-start}
+.schemi h3{margin:0}
+.schemi ol{padding-left:1.3em;margin:8px 0 0;font-size:15.5px}
+.schemi li{margin-bottom:4px}
+.schemi .d{font-size:15.5px;color:var(--soft);margin:0}
+
+/* diario */
+.dgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,320px);gap:28px;align-items:start}
+@media(max-width:900px){.dgrid{grid-template-columns:minmax(0,1fr)}}
+.entries{display:grid;gap:18px}
+.entry{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:clamp(16px,2.4vw,24px)}
+.entry .date{font-size:14.5px;color:var(--soft);margin:0}
+.entry h3{font:700 26px/1.1 var(--f-d);color:var(--plum);margin:4px 0 6px}
+.entry .q{font:italic 400 19px/1.35 var(--f-d);margin:0 0 10px}
+.minis{list-style:none;display:flex;flex-wrap:wrap;gap:12px;padding:0;margin:12px 0}
+.minis button{display:flex;flex-direction:column;align-items:center;width:88px;background:none;border:0;padding:0;color:inherit;cursor:pointer}
+.minis img{width:60px;border-radius:4px;box-shadow:0 4px 10px -6px rgba(60,10,35,.6)}
+.minis span{font-size:13px;line-height:1.25;text-align:center;margin-top:6px}
+.stats{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:20px}
+.stats h3{font:700 24px/1.1 var(--f-d);color:var(--plum);margin:0 0 6px}
+.stats .big{font:600 52px/1 var(--f-b);color:var(--acc);margin:8px 0 0}
+.stats p{margin:0 0 12px;font-size:15.5px;color:var(--soft)}
+.empty{text-align:center;padding:30px 16px 10px}
+.empty .st{width:110px;margin:0 auto 14px;color:var(--rose,#d4828f)}
+.empty h2{font:700 32px/1.1 var(--f-d);color:var(--plum);margin:0 0 8px}
+.empty p{max-width:46ch;margin:0 auto 16px}
+
+footer{background:var(--velvet);color:var(--cream)}
+footer .in{max-width:1240px;margin:0 auto;padding:26px max(4vw,16px) 34px;font-size:15px}
+footer p{margin:0 0 8px;max-width:80ch}
+.st{display:block;width:100%;height:auto}
+#toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:80;display:flex;gap:12px;align-items:center;max-width:calc(100vw - 24px);background:#3d1127;color:#f5e5db;padding:10px 12px 10px 18px;border-radius:16px;box-shadow:0 14px 30px -10px rgba(0,0,0,.5);font-size:15.5px}
+#toast button{min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid #f5e5db;background:transparent;color:#f5e5db;font-weight:600;cursor:pointer;flex:none}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="strip" aria-hidden="true"></div>
+<header>
+  <a class="logo" href="#lettura"><svg viewBox="-20 -20 40 40" aria-hidden="true"><circle r="19" fill="#a29f5b"/><circle r="16.5" fill="none" stroke="#f4e6d1" stroke-width="1.2"/><path id="logostar" fill="#c3397a"/></svg>Il giardino degli arcani</a>
+  <nav aria-label="Sezioni">
+    <a href="#lettura">Lettura</a>
+    <a href="#mazzo">Il mazzo</a>
+    <a href="#chiavi">Chiavi<span class="lg">&nbsp;di lettura</span></a>
+    <a href="#diario">Diario</a>
+  </nav>
+</header>
+
+<main>
+<!-- LETTURA -->
+<section id="v-lettura" class="view" aria-label="Lettura guidata">
+  <div class="reading">
+    <div class="tavolo" id="tavolo">
+      <svg class="gate" id="gate" viewBox="0 0 1000 156" aria-hidden="true"></svg>
+      <svg class="spark" style="left:5%;top:44%" viewBox="-10 -10 20 20" aria-hidden="true"><path d="M0-10C1.2-2.2 2.2-1.2 10 0C2.2 1.2 1.2 2.2 0 10C-1.2 2.2-2.2 1.2-10 0C-2.2-1.2-1.2-2.2 0-10Z"/></svg>
+      <svg class="spark" style="right:6%;top:36%;width:14px" viewBox="-10 -10 20 20" aria-hidden="true"><path d="M0-10C1.2-2.2 2.2-1.2 10 0C2.2 1.2 1.2 2.2 0 10C-1.2 2.2-2.2 1.2-10 0C-2.2-1.2-1.2-2.2 0-10Z"/></svg>
+      <svg class="spark" style="right:9%;bottom:16%;width:24px" viewBox="-10 -10 20 20" aria-hidden="true"><path d="M0-10C1.2-2.2 2.2-1.2 10 0C2.2 1.2 1.2 2.2 0 10C-1.2 2.2-2.2 1.2-10 0C-2.2-1.2-1.2-2.2 0-10Z"/></svg>
+      <svg class="spark" style="left:10%;bottom:20%;width:12px" viewBox="-10 -10 20 20" aria-hidden="true"><path d="M0-10C1.2-2.2 2.2-1.2 10 0C2.2 1.2 1.2 2.2 0 10C-1.2 2.2-2.2 1.2-10 0C-2.2-1.2-1.2-2.2 0-10Z"/></svg>
+      <div class="spreadwrap" id="spreadwrap"><div class="spread" id="spread"></div></div>
+      <div class="deckzone" id="deckzone"></div>
+      <div class="lace" aria-hidden="true"></div>
+    </div>
+    <aside class="guida" id="guida"><p>Sto preparando il tavolo…</p></aside>
+  </div>
+</section>
+
+<!-- MAZZO -->
+<section id="v-mazzo" class="view" hidden aria-label="Il mazzo">
+  <div class="band olive"><div class="in">
+    <h1>Le 78 carte</h1>
+    <p class="suitinfo" id="suitinfo"></p>
+    <div class="tools">
+      <div class="seg" role="radiogroup" aria-label="Filtra per gruppo">
+        <label><input type="radio" name="filt" value="tutte" checked><span>Tutte</span></label>
+        <label><input type="radio" name="filt" value="m"><span>Arcani maggiori</span></label>
+        <label><input type="radio" name="filt" value="w"><span>Bastoni</span></label>
+        <label><input type="radio" name="filt" value="c"><span>Coppe</span></label>
+        <label><input type="radio" name="filt" value="s"><span>Spade</span></label>
+        <label><input type="radio" name="filt" value="p"><span>Denari</span></label>
+      </div>
+    </div>
+  </div></div>
+  <div class="wrap">
+    <div class="tools">
+      <label class="lbl" for="cerca" style="margin:0">Cerca per nome o parola chiave</label>
+      <input type="search" id="cerca" placeholder="Es. luna, coraggio, Wands">
+    </div>
+    <p class="cnt" id="cnt"></p>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<!-- CHIAVI -->
+<section id="v-chiavi" class="view" hidden aria-label="Chiavi di lettura">
+  <div class="band rose"><div class="in">
+    <div class="st" data-st="div"></div>
+    <h1>Chiavi di lettura</h1>
+    <p>Le chiavi servono a passare dal significato della singola carta al racconto di un'intera stesa. Leggile una volta per intero, poi torna qui quando una lettura ti sembra muta: quasi sempre basta guardarla da una di queste angolazioni.</p>
+  </div></div>
+  <div class="doc">
+    <nav class="toc scroll" aria-label="Indice delle chiavi">
+      <a href="#k-domanda">La domanda</a><a href="#k-struttura">Il mazzo</a><a href="#k-matto">Il viaggio del Matto</a><a href="#k-semi">I semi</a><a href="#k-numeri">I numeri</a><a href="#k-corte">Le figure</a><a href="#k-rovesciate">Le rovesciate</a><a href="#k-insieme">Leggere l'insieme</a><a href="#k-schemi">Gli schemi</a><a href="#k-tempi">Tempi e sì o no</a><a href="#k-cura">Cura ed etica</a>
+    </nav>
+
+    <section id="k-domanda">
+      <h2>Una buona domanda fa metà della lettura</h2>
+      <p>Le carte rispondono meglio a domande aperte, che riguardano te e ciò che puoi fare. Le domande chiuse, o rivolte alla vita di altre persone, producono letture confuse: i tarocchi descrivono energie e tendenze, non sentenze.</p>
+      <div class="scroll"><table>
+        <thead><tr><th>Invece di…</th><th>Prova con…</th></tr></thead>
+        <tbody>
+          <tr><td>«Tornerà da me?»</td><td>«Cosa devo capire di questa relazione e di come è finita?»</td></tr>
+          <tr><td>«Otterrò quel lavoro?»</td><td>«Come posso presentarmi al meglio per quel lavoro?»</td></tr>
+          <tr><td>«Cosa pensa di me?»</td><td>«Cosa mi aiuta a vivere con serenità questo rapporto?»</td></tr>
+          <tr><td>«Quando cambierà qualcosa?»</td><td>«Cosa posso fare adesso perché qualcosa cambi?»</td></tr>
+          <tr><td>«Devo lasciare o restare?»</td><td>«Cosa devo sapere per scegliere tra lasciare e restare?»</td></tr>
+        </tbody>
+      </table></div>
+      <h3>Il piccolo rituale</h3>
+      <ol>
+        <li>Scegli un momento tranquillo e un piano sgombro. Spegni le notifiche.</li>
+        <li>Scrivi la domanda: metterla in parole la rende più chiara.</li>
+        <li>Mescola tenendola in mente, finché non senti di fermarti.</li>
+        <li>Taglia il mazzo con la mano sinistra in tre mazzetti e ricomponilo.</li>
+        <li>Disponi le carte nell'ordine dello schema e guardale tutte prima di leggere.</li>
+        <li>Osserva prima le immagini: cosa ti colpisce, cosa ti mette a disagio? Solo dopo leggi i significati.</li>
+      </ol>
+    </section>
+
+    <section id="k-struttura">
+      <h2>78 carte, tre livelli di racconto</h2>
+      <div class="figures">
+        <div class="fig"><b>22</b><span>arcani maggiori</span></div>
+        <div class="fig"><b>40</b><span>carte numerali, dall'Asso al Dieci</span></div>
+        <div class="fig"><b>16</b><span>figure di corte</span></div>
+      </div>
+      <div class="strbar" aria-hidden="true"><i style="width:28.2%;background:var(--plum)"></i><i style="width:51.3%;background:var(--c-w)"></i><i style="width:20.5%;background:var(--c-p)"></i></div>
+      <p>Gli <b>arcani maggiori</b> sono le grandi tappe della vita e le forze archetipiche: quando escono, la questione è importante. Le <b>carte numerali</b>, divise in quattro semi, raccontano la vita quotidiana e le sue fasi. Le <b>figure di corte</b> (Fante, Cavaliere, Regina e Re) mostrano persone, ruoli o atteggiamenti.</p>
+      <p>Il mazzo di questa app è il Rider-Waite-Smith, pubblicato nel 1909: disegnato da Pamela Colman Smith su indicazioni di Arthur Edward Waite, dà una scena illustrata anche a ogni carta numerale, cosa rara all'epoca, ed è ancora oggi il riferimento della maggior parte dei lettori. Nella sua sequenza la Forza è l'arcano VIII e la Giustizia l'XI, al contrario dei mazzi marsigliesi.</p>
+    </section>
+
+    <section id="k-matto">
+      <h2>Il viaggio del Matto: i maggiori come un racconto</h2>
+      <p>Un modo classico di leggere i 22 arcani maggiori è vederli come le tappe di un viaggio. Il Matto, la carta zero, è il viaggiatore: parte senza sapere nulla e incontra uno a uno gli altri arcani, fino al Mondo. Disposte in tre righe da sette, le carte raccontano tre livelli di crescita. Tocca una carta per aprirne la scheda.</p>
+      <div class="matto" id="matto"></div>
+      <p>Quando in una lettura escono più arcani maggiori, guarda in quale riga del viaggio cadono: ti dicono a che punto del tuo percorso ti trovi.</p>
+    </section>
+
+    <section id="k-semi">
+      <h2>I quattro semi sono i quattro elementi</h2>
+      <p>Ogni seme degli arcani minori corrisponde a un elemento e a un ambito della vita. Quando un seme domina la stesa, ti dice di che materia è fatta la questione; quando manca, ti mostra cosa stai trascurando.</p>
+      <div class="four" id="semi"></div>
+    </section>
+
+    <section id="k-numeri">
+      <h2>I numeri raccontano le fasi di ogni seme</h2>
+      <p>Dall'Asso al Dieci, ogni seme percorre lo stesso ciclo. Conoscere i numeri ti permette di capire una carta anche senza ricordarla: basta unire la fase (il numero) alla materia (il seme).</p>
+      <div class="nums" id="nums"></div>
+      <h3>Prova a combinare</h3>
+      <div class="comb">
+        <div>
+          <label class="lbl" for="cn" style="margin-top:0">Numero</label>
+          <select id="cn"></select>
+          <label class="lbl" for="cs">Seme</label>
+          <select id="cs"><option value="w">Bastoni · Fuoco</option><option value="c" selected>Coppe · Acqua</option><option value="s">Spade · Aria</option><option value="p">Denari · Terra</option></select>
+        </div>
+        <div class="res" id="combres"></div>
+      </div>
+    </section>
+
+    <section id="k-corte">
+      <h2>Le figure di corte: persone, parti di te, atteggiamenti</h2>
+      <p>Ogni figura si può leggere in tre modi: una persona reale che ha un ruolo nella questione; una parte di te che sta emergendo; un atteggiamento da adottare o da evitare. Scegli quello che risuona, tenendo conto della posizione. Il genere della figura non è vincolante: una Regina può rappresentare un uomo e un Re una donna.</p>
+      <div class="four courts">
+        <article class="suit"><h3>Fante</h3><p class="el">Terra · lo studente</p><dl><div><dt>Energia</dt><dd>curiosità, apprendimento, primi passi</dd></div><div><dt>Spesso indica</dt><dd>notizie, messaggi, una persona giovane o alle prime armi</dd></div></dl></article>
+        <article class="suit"><h3>Cavaliere</h3><p class="el">Fuoco · il cercatore</p><dl><div><dt>Energia</dt><dd>azione, missione, impeto, a volte eccesso</dd></div><div><dt>Spesso indica</dt><dd>movimento, viaggi, situazioni che cambiano in fretta</dd></div></dl></article>
+        <article class="suit"><h3>Regina</h3><p class="el">Acqua · la maturità interiore</p><dl><div><dt>Energia</dt><dd>padronanza vissuta dentro, cura, intuito</dd></div><div><dt>Spesso indica</dt><dd>chi governa con la presenza e l'ascolto</dd></div></dl></article>
+        <article class="suit"><h3>Re</h3><p class="el">Aria · la maturità esteriore</p><dl><div><dt>Energia</dt><dd>autorità, responsabilità, visione</dd></div><div><dt>Spesso indica</dt><dd>chi governa con le decisioni e le regole</dd></div></dl></article>
+      </div>
+      <p style="margin-top:18px">Combinando figura e seme ottieni il carattere: il Cavaliere di Coppe è il Fuoco (l'azione) dell'Acqua (le emozioni), un romantico che agisce per sentimento; la Regina di Spade è l'Acqua (l'interiorità) dell'Aria (la mente), una lucidità nata dall'esperienza.</p>
+    </section>
+
+    <section id="k-rovesciate">
+      <h2>Le carte rovesciate hanno più di una lettura</h2>
+      <p>Non esiste un solo modo di leggere una carta capovolta. Scegli il tuo metodo prima di mescolare e resta coerente; con l'esperienza capirai quale sfumatura usare in ogni lettura.</p>
+      <ul class="rlist">
+        <li><b>Energia bloccata o in ritardo</b>La qualità della carta c'è, ma non riesce a esprimersi, oppure arriverà più tardi.</li>
+        <li><b>Energia interiore</b>Ciò che la carta descrive accade dentro di te, non ancora nel mondo.</li>
+        <li><b>Eccesso o carenza</b>La virtù della carta è troppa o troppo poca: la Forza rovesciata può essere prepotenza oppure insicurezza.</li>
+        <li><b>Il significato opposto</b>L'approccio più tradizionale. Usalo con prudenza, perché appiattisce le sfumature.</li>
+        <li><b>Il lato d'ombra</b>La carta mostra ciò che non vuoi vedere di te o della situazione.</li>
+        <li><b>Nessuna rovesciata</b>Molti lettori usano solo carte dritte e ricavano le sfumature dalle carte vicine. In questa app puoi disattivarle quando scegli lo schema.</li>
+      </ul>
+      <p>Una carta difficile che esce rovesciata, come la Torre, il Diavolo o il Dieci di Spade, spesso segnala una liberazione: il peggio è già passato o sta perdendo forza.</p>
+    </section>
+
+    <section id="k-insieme">
+      <h2>Leggere l'insieme: la stesa è una frase</h2>
+      <p>Dopo aver letto ogni carta nella sua posizione, fai un passo indietro e guarda la stesa come un tutto. Sono le stesse domande che l'app si pone nella sintesi.</p>
+      <ul class="rlist">
+        <li><b>Quanti arcani maggiori?</b>Più della metà: una questione profonda, forze più grandi di te. Nessuno: tutto passa dalle tue scelte quotidiane.</li>
+        <li><b>Quale seme domina, quale manca?</b>Il seme dominante è la materia della questione; quello assente è ciò che stai trascurando.</li>
+        <li><b>Ci sono numeri ripetuti?</b>Più Cinque parlano di crisi in più ambiti; più Assi di nuovi inizi; più Dieci di un ciclo che si chiude.</li>
+        <li><b>Quante figure di corte?</b>Molte figure: altre persone hanno un ruolo, oppure più parti di te sono in conflitto.</li>
+        <li><b>Quante rovesciate?</b>Molte: energie trattenute, tempi lenti, un lavoro da fare dentro prima che fuori.</li>
+        <li><b>Dove guardano le figure?</b>Una figura che guarda verso una carta vicina si rivolge a quel tema; una che le volta le spalle se ne sta allontanando.</li>
+        <li><b>Che storia raccontano?</b>Collega le carte con «e quindi», «ma», «perché»: il senso spesso nasce dalla congiunzione, non dalle singole carte.</li>
+      </ul>
+      <h3>Le dignità elementali</h3>
+      <p>Una tecnica della tradizione della Golden Dawn: gli elementi delle carte vicine si rafforzano o si indeboliscono a vicenda.</p>
+      <div class="dig">
+        <div><span class="el2" style="background:#a4532f">Fuoco</span>+<span class="el2" style="background:#6e6368">Aria</span><span>si alimentano: l'aria ravviva il fuoco</span></div>
+        <div><span class="el2" style="background:#7d4a86">Acqua</span>+<span class="el2" style="background:#5f5d2a">Terra</span><span>si nutrono: l'acqua fa fiorire la terra</span></div>
+        <div><span class="el2" style="background:#a4532f">Fuoco</span>+<span class="el2" style="background:#7d4a86">Acqua</span><span>e</span><span class="el2" style="background:#6e6368">Aria</span>+<span class="el2" style="background:#5f5d2a">Terra</span><span>si contrastano e si indeboliscono</span></div>
+        <div><span>Stesso elemento: si rafforzano molto. Fuoco e Terra, Aria e Acqua: neutri.</span></div>
+      </div>
+      <h3>La carta della quintessenza</h3>
+      <p>Somma i numeri di tutte le carte uscite (gli arcani maggiori con il loro numero, le carte numerali con il loro valore, le figure escluse) e riduci il risultato sommandone le cifre finché non ottieni un numero non superiore a 22. L'arcano maggiore corrispondente, con il 22 che vale come il Matto, è la quintessenza: il tema di fondo della lettura. La sintesi dell'app la calcola per te.</p>
+    </section>
+
+    <section id="k-schemi">
+      <h2>Gli schemi: ogni posizione è una domanda</h2>
+      <p>Lo schema dà a ogni carta un compito preciso. Lo stesso Asso di Coppe dice cose diverse nella posizione del passato o in quella del consiglio. Questi sono gli schemi disponibili nella lettura guidata.</p>
+      <div class="schemi" id="schemi"></div>
+    </section>
+
+    <section id="k-tempi">
+      <h2>Tempi e domande sì o no: con cautela</h2>
+      <p>I tarocchi descrivono tendenze più che date. Se cerchi un'indicazione sui tempi, una convenzione diffusa usa la velocità degli elementi:</p>
+      <div class="scroll"><table>
+        <thead><tr><th>Seme</th><th>Elemento</th><th>Tempi indicativi</th></tr></thead>
+        <tbody>
+          <tr><td>Spade</td><td>Aria</td><td>giorni, a volte ore</td></tr>
+          <tr><td>Bastoni</td><td>Fuoco</td><td>giorni o settimane</td></tr>
+          <tr><td>Coppe</td><td>Acqua</td><td>settimane o mesi</td></tr>
+          <tr><td>Denari</td><td>Terra</td><td>mesi o anni</td></tr>
+        </tbody>
+      </table></div>
+      <p>Per una domanda sì o no si pesca una carta: dritta tende al sì, rovesciata al no. Carte molto luminose come il Sole, la Stella, il Mondo o l'Asso di Coppe sono un sì convinto; la Torre, il Tre o il Dieci di Spade un no, o un «non così». Ma una risposta secca ti dice poco: chiederti «cosa devo sapere su…» ti dirà molto di più.</p>
+    </section>
+
+    <section id="k-cura">
+      <h2>Cura del mazzo e della lettura</h2>
+      <ul>
+        <li>Non ripetere la stessa domanda finché non cambia qualcosa: la prima lettura è quella da ascoltare. Lascia passare almeno qualche giorno.</li>
+        <li>Leggi per altre persone solo se te lo chiedono, ed evita letture sulla vita di chi non è presente.</li>
+        <li>I tarocchi sono uno strumento di riflessione: non sostituiscono un medico, uno psicologo, un avvocato o un consulente finanziario.</li>
+        <li>Tieni un diario: rileggere le letture dopo qualche settimana è il modo migliore per imparare il linguaggio delle carte.</li>
+        <li>Studia una carta al giorno: estraila al mattino, la sera rileggila pensando a ciò che è successo.</li>
+        <li>Custodisci il mazzo in un panno o in una scatola, e mescolalo a fondo quando lo senti ancora pieno delle letture precedenti.</li>
+      </ul>
+    </section>
+  </div>
+</section>
+
+<!-- DIARIO -->
+<section id="v-diario" class="view" hidden aria-label="Diario delle letture">
+  <div class="band daisy"><div class="in"><div class="pane">
+    <h1>Il diario</h1>
+    <p>Le letture che salvi restano qui, in questo browser, con le tue note. Rileggerle dopo qualche settimana è il modo migliore per imparare il linguaggio delle carte.</p>
+  </div></div></div>
+  <div class="wrap" id="diario"></div>
+</section>
+</main>
+
+<footer>
+  <div class="strip" aria-hidden="true"></div>
+  <div class="in">
+    <p>Le immagini sono quelle del mazzo Rider-Waite-Smith (1909), illustrato da Pamela Colman Smith su indicazioni di Arthur Edward Waite, oggi di pubblico dominio. I significati sono una sintesi della tradizione interpretativa moderna di questo mazzo.</p>
+    <p>Le letture sono uno strumento di riflessione personale e non sostituiscono il parere di professionisti.</p>
+  </div>
+</footer>
+
+<dialog id="scheda" aria-label="Scheda della carta"><div id="schedain"></div></dialog>
+<div id="toast" role="status" hidden></div>
+
+<script src="data/maggiori.js"></script>
+<script src="data/bastoni.js"></script>
+<script src="data/coppe.js"></script>
+<script src="data/spade.js"></script>
+<script src="data/denari.js"></script>
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const RM=matchMedia("(prefers-reduced-motion: reduce)");
+const narrow=()=>innerWidth<961;
+const ROM=["0","I","II","III","IV","V","VI","VII","VIII","IX","X","XI","XII","XIII","XIV","XV","XVI","XVII","XVIII","XIX","XX","XXI"];
+const COURT={11:"Fante",12:"Cavaliere",13:"Regina",14:"Re"};
+const EN_R=["","Ace","Two","Three","Four","Five","Six","Seven","Eight","Nine","Ten","Page","Knight","Queen","King"];
+const SUITS={
+ w:{name:"Bastoni",el:"Fuoco",en:"Wands",bg:"#a4532f",list:window.BASTONI||[],amb:"azione, passione, creatività, ambizione, energia vitale",segni:"Ariete, Leone, Sagittario",ombra:"impulsività, rabbia, esaurimento",gioco:"fiori",mat:"l'azione"},
+ c:{name:"Coppe",el:"Acqua",en:"Cups",bg:"#7d4a86",list:window.COPPE||[],amb:"emozioni, amore, relazioni, intuizione, immaginazione",segni:"Cancro, Scorpione, Pesci",ombra:"illusione, dipendenza affettiva, malinconia",gioco:"cuori",mat:"le emozioni"},
+ s:{name:"Spade",el:"Aria",en:"Swords",bg:"#6e6368",list:window.SPADE||[],amb:"pensiero, parola, verità, decisioni, conflitti",segni:"Gemelli, Bilancia, Acquario",ombra:"ansia, durezza, rimuginio",gioco:"picche",mat:"la mente"},
+ p:{name:"Denari",el:"Terra",en:"Pentacles",bg:"#5f5d2a",list:window.DENARI||[],amb:"corpo, lavoro, denaro, casa, natura: ciò che è concreto",segni:"Toro, Vergine, Capricorno",ombra:"avidità, immobilità, materialismo",gioco:"quadri",mat:"la materia"}};
+const CARDS=[];
+(window.MAGGIORI||[]).forEach(c=>CARDS.push({...c,maj:true,suit:"m"}));
+for(const k of ["w","c","s","p"])SUITS[k].list.forEach(c=>CARDS.push({...c,maj:false,suit:k,el:SUITS[k].el}));
+const BY={};CARDS.forEach((c,i)=>{c.i=i;BY[c.id]=c});
+const MAJ=n=>CARDS.find(c=>c.maj&&c.n===n);
+const img=(c,t)=>`img/${t?"t/":""}${c.id}.jpg`;
+const enName=c=>c.maj?c.en:`${EN_R[c.n]} of ${SUITS[c.suit].en}`;
+const numLabel=c=>c.maj?ROM[c.n]:(c.n<=10?String(c.n):COURT[c.n]);
+const sub=c=>c.maj?`Arcano maggiore ${ROM[c.n]} · ${c.astro}`:`${SUITS[c.suit].name} · ${c.el} · ${c.astro}`;
+const fullName=c=>c.alt?`${c.it} (${c.alt})`:c.it;
+const kws=(c,r)=>(r?c.kr:c.ku).split(", ");
+const norm=s=>String(s).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+
+/* ---------- schemi ---------- */
+const H_OST="Anche una carta luminosa, qui, può indicare qualcosa che dai per scontato o che vivi in eccesso.";
+const H_FUT="È la tendenza di adesso, non un destino: se cambi qualcosa oggi, può cambiare anche questa carta.";
+const H_CON="Leggila come un atteggiamento da adottare; se è rovesciata, indica soprattutto cosa evitare.";
+const H_ALT="È la tua percezione dell'altra persona: usala per capire il legame, non per giudicare.";
+const P=(n,m,q,x,y,h,rot)=>({n,m,q,x,y,h,rot});
+const ferroXY=k=>[+(3.6-3.6*Math.cos(k*Math.PI/6)).toFixed(3),+(2.4*Math.sin(k*Math.PI/6)).toFixed(3)];
+const SPREADS=[
+ {k:"giorno",name:"Carta del giorno",d:"Una sola carta come messaggio e compagna della giornata. Il modo migliore per conoscere il mazzo.",temi:["generale","crescita"],pos:[
+  P("Il messaggio","L'energia che ti accompagna oggi e ciò su cui vale la pena portare l'attenzione.","Dove incontrerò questa carta, oggi?",0,0)]},
+ {k:"tre",name:"Passato, presente, futuro",d:"Lo schema più classico: racconta la direzione di una situazione nel tempo.",temi:["generale","amore","lavoro"],pos:[
+  P("Passato","Ciò che ha portato fin qui: radici, cause, esperienze che pesano ancora.","Cosa di questo passato sto ancora portando con me?",0,0),
+  P("Presente","Il cuore della situazione attuale, l'energia in gioco adesso.","Cosa sto vivendo davvero, al di là di ciò che racconto?",1.25,0),
+  P("Futuro","La tendenza se nulla cambia: un esito possibile, non una sentenza.","Cosa posso fare oggi per orientare questo futuro?",2.5,0,H_FUT)]},
+ {k:"soc",name:"Situazione, ostacolo, consiglio",d:"Tre carte pratiche per capire un problema e come muoverti.",temi:["decisione","lavoro","crescita"],pos:[
+  P("Situazione","Come stanno le cose, viste dall'alto.","Cosa riconosco di me in questa carta?",0,0),
+  P("Ostacolo","Ciò che blocca o complica, fuori o dentro di te.","Questo ostacolo è fuori di me o è un mio schema?",1.25,0,H_OST),
+  P("Consiglio","L'atteggiamento o l'azione che può aiutarti a superarlo.","Qual è il più piccolo passo concreto che posso fare?",2.5,0,H_CON)]},
+ {k:"bivio",name:"Il bivio",d:"Per una scelta tra due strade: guarda l'energia di ciascuna e dove tende a portare.",temi:["decisione","lavoro","amore"],pos:[
+  P("Tu, ora","Il tuo stato d'animo davanti alla scelta.","Da quale emozione sto scegliendo?",1.25,.65),
+  P("Strada A","L'energia della prima opzione.","Cosa mi attira davvero di questa strada?",0,1.3),
+  P("Esito A","Dove tende a portare la prima opzione.","Questo esito è coerente con ciò che voglio?",0,0,H_FUT),
+  P("Strada B","L'energia della seconda opzione.","Cosa mi attira davvero di questa strada?",2.5,1.3),
+  P("Esito B","Dove tende a portare la seconda opzione.","Questo esito è coerente con ciò che voglio?",2.5,0,H_FUT)]},
+ {k:"relazione",name:"La relazione",d:"Sei carte per guardare un legame: le due persone, ciò che le unisce e ciò che le divide.",temi:["amore"],pos:[
+  P("Tu","Come vivi la relazione e cosa porti.","Cosa desidero davvero da questo legame?",0,0),
+  P("L'altra persona","Come l'altra persona vive la relazione, per come la percepisci.","Sto vedendo l'altra persona o le mie aspettative?",2.5,0,H_ALT),
+  P("Il legame","Lo stato attuale della relazione.","Come descriverei questo legame in una parola?",1.25,0),
+  P("Cosa vi unisce","La forza, il terreno comune.","Come posso nutrire ciò che ci unisce?",.625,1.3),
+  P("Cosa vi divide","La sfida, il nodo da sciogliere.","Qual è la mia parte in questo nodo?",1.875,1.3,H_OST),
+  P("Il potenziale","Dove può andare il legame, se entrambi ci lavorate.","Cosa mi sento di fare per questo legame?",1.25,2.6,H_FUT)]},
+ {k:"ferro",name:"Ferro di cavallo",d:"Sette carte per una panoramica completa: passato, presente, ciò che non vedi, ostacoli, consiglio ed esito.",temi:["generale","lavoro","decisione"],pos:[
+  P("Il passato","Ciò che ha portato fin qui e pesa ancora sulla situazione.","Cosa di questo passato sto ancora portando con me?",...ferroXY(0)),
+  P("Il presente","L'energia in gioco adesso.","Cosa sto vivendo davvero?",...ferroXY(1)),
+  P("Ciò che non vedi","Influenze nascoste, ciò che agisce sotto la superficie.","Cosa sto evitando di guardare?",...ferroXY(2)),
+  P("L'ostacolo","Ciò che blocca o complica.","Questo ostacolo è fuori di me o è un mio schema?",...ferroXY(3),H_OST),
+  P("Gli altri","L'atteggiamento delle persone intorno a te.","Chi può aiutarmi, e chi mi frena?",...ferroXY(4),H_ALT),
+  P("Cosa fare","L'azione o l'atteggiamento consigliato.","Qual è il più piccolo passo concreto che posso fare?",...ferroXY(5),H_CON),
+  P("L'esito","Dove porta la strada attuale.","Questo esito mi somiglia? Cosa voglio cambiare?",...ferroXY(6),H_FUT)]},
+ {k:"croce",name:"Croce celtica",d:"Il grande schema in dieci carte, per una lettura profonda su una questione importante.",temi:["generale","crescita","decisione"],pos:[
+  P("Il cuore","La situazione presente, il centro della questione.","Cosa riconosco di me in questa carta?",1.5,1.8),
+  P("Ciò che incrocia","La forza che si oppone o complica: si legge come sfida, anche se è una carta luminosa.","Come posso trasformare questa sfida in una risorsa?",1.5,1.8,H_OST,true),
+  P("Le radici","Le basi della situazione, spesso inconsce o lontane nel tempo.","Da dove nasce davvero tutto questo?",1.5,3.1),
+  P("Il passato recente","Ciò che sta finendo o si sta allontanando.","Cosa sto lasciando andare?",0,1.8),
+  P("Ciò che corona","L'obiettivo cosciente: ciò a cui aspiri o che pensi della questione.","È ciò che voglio, o ciò che credo di dover volere?",1.5,.5),
+  P("Il futuro prossimo","Ciò che sta per arrivare nelle prossime settimane.","Come posso prepararmi?",3,1.8,H_FUT),
+  P("Tu","Il tuo atteggiamento, il modo in cui ti poni.","Come mi sto muovendo in questa situazione?",4.6,3.6),
+  P("L'ambiente","Le persone e le circostanze intorno a te.","Chi o cosa influenza questa situazione?",4.6,2.4,H_ALT),
+  P("Speranze e paure","Ciò che speri e ciò che temi, spesso intrecciati.","Di cosa ho paura, se ottengo ciò che spero?",4.6,1.2,"Spesso ciò che speriamo e ciò che temiamo coincidono: chiediti quale dei due senti in questa carta."),
+  P("L'esito","La conclusione verso cui tende la situazione.","Cosa posso fare perché questo esito sia il migliore possibile?",4.6,0,H_FUT)]}
+];
+const TEMI=[["generale","Generale"],["amore","Amore"],["lavoro","Lavoro"],["crescita","Crescita personale"],["decisione","Una scelta"]];
+const ESEMPI={generale:["Cosa mi serve sapere in questo momento?","Su cosa posso concentrarmi questo mese?","Quale energia mi accompagna adesso?"],
+ amore:["Cosa devo capire della mia relazione?","Come posso aprirmi di più all'amore?","Cosa mi insegna questo legame?"],
+ lavoro:["Come posso crescere nel mio lavoro?","Cosa sta frenando il mio progetto?","Cosa mi serve per cambiare strada?"],
+ crescita:["Quale lezione sto imparando ora?","Cosa mi impedisce di stare bene?","Di cosa ho bisogno per sentirmi in pace?"],
+ decisione:["Cosa devo considerare prima di scegliere?","Cosa succede se scelgo di cambiare?","Cosa mi trattiene dal decidere?"]};
+const STEPS=[["domanda","Domanda"],["schema","Schema"],["mescola","Mescola"],["pesca","Pesca"],["rivela","Rivela"],["sintesi","Sintesi"]];
+const NUMS=[["Asso","Il seme","Il potenziale puro dell'elemento, un inizio, un dono."],["Due","La dualità","Scelta, incontro, equilibrio tra due forze."],["Tre","La crescita","La prima espressione, la collaborazione, i primi frutti."],["Quattro","La stabilità","Struttura, consolidamento; a volte stasi."],["Cinque","La crisi","L'equilibrio si rompe: conflitto, perdita, cambiamento."],["Sei","L'armonia","Equilibrio ritrovato, scambio, aiuto reciproco."],["Sette","La prova","Valutazione, riflessione, fede in ciò che si fa."],["Otto","Il movimento","Padronanza, impegno, cambiamento in corso."],["Nove","Il culmine","Il ciclo è quasi compiuto: pienezza, attesa, solitudine."],["Dieci","La fine del ciclo","Compimento o eccesso, e il passaggio a un nuovo inizio."]];
+const PLUR={1:"Assi",2:"Due",3:"Tre",4:"Quattro",5:"Cinque",6:"Sei",7:"Sette",8:"Otto",9:"Nove",10:"Dieci",11:"Fanti",12:"Cavalieri",13:"Regine",14:"Re"};
+const NUMMEAN={1:"nuovi inizi, semi pronti a germogliare.",2:"scelte, incontri, equilibri da trovare.",3:"crescita, collaborazione, primi frutti.",4:"stabilità e strutture, a volte immobilità.",5:"crisi e cambiamenti: qualcosa si rompe per evolvere.",6:"armonia, scambio, aiuto reciproco.",7:"prove e valutazioni: è il momento di riflettere.",8:"movimento, impegno, padronanza.",9:"un ciclo quasi compiuto, il culmine.",10:"la fine di un ciclo e il passaggio a uno nuovo.",11:"notizie, studio, inizi di apprendimento.",12:"movimento rapido, situazioni che cambiano.",13:"maturità emotiva, cura, intuizione.",14:"autorità, responsabilità, controllo."};
+const MWORD=["partenza","volontà","intuito","abbondanza","struttura","tradizione","scelta","vittoria","coraggio","ricerca","cicli","verità","resa","trasformazione","equilibrio","ombra","crollo","speranza","sogno","gioia","risveglio","compimento"];
+
+/* ---------- archivio locale ---------- */
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let prefs=Object.assign({tema:"generale",spread:"tre",rev:true,mode:"app"},store.get("arcani.prefs",{}));
+const savePrefs=()=>store.set("arcani.prefs",prefs);
+const getD=()=>{const d=store.get("arcani.diario",[]);return Array.isArray(d)?d:[]};
+const setD=d=>store.set("arcani.diario",d);
+
+/* ---------- casualità ---------- */
+const rnd=n=>{const a=new Uint32Array(1);crypto.getRandomValues(a);return a[0]%n};
+const shuffled=d=>{d=d.slice();for(let i=d.length-1;i>0;i--){const j=rnd(i+1);[d[i],d[j]]=[d[j],d[i]]}return d};
+const freshDeck=rev=>shuffled(CARDS.map(c=>({id:c.id,r:!!rev&&rnd(2)===1})));
+
+/* ---------- stato della lettura ---------- */
+let R=null;
+function newReading(){R={step:"domanda",q:"",tema:prefs.tema,spread:prefs.spread,rev:prefs.rev,mode:prefs.mode,deck:freshDeck(prefs.rev),shuf:0,cut:false,cutting:false,drawn:[],taken:[],shown:0,cur:0,note:"",saved:null,copy:""}}
+const sp=()=>SPREADS.find(s=>s.k===R.spread)||SPREADS[1];
+const NP=()=>sp().pos.length;
+const drawnAt=i=>{const d=R.drawn[i];return d&&BY[d.id]?d:null};
+
+/* ---------- decorazioni ---------- */
+const enc=s=>`url("data:image/svg+xml,${encodeURIComponent(s)}")`;
+function starPath(cx,cy,Rr,r){let d="";for(let i=0;i<16;i++){const a=Math.PI*i/8-Math.PI/2,rr=i%2?r:(i%4===0?Rr:Rr*.58);d+=(i?"L":"M")+(cx+rr*Math.cos(a)).toFixed(2)+" "+(cy+rr*Math.sin(a)).toFixed(2)}return d+"Z"}
+function decorate(){
+ const S=48,c=24,sp=[[5,7],[11,15],[33,6],[41,13],[7,33],[15,41],[37,35],[43,42],[29,44],[17,29],[31,19],[19,9],[3,21],[45,27]].map(([x,y],i)=>`<rect x="${x}" y="${y}" width="${1+i%2}" height="1" fill="${i%3?"#8d8a49":"#b0477e"}"/>`).join("");
+ const star=`<svg xmlns="http://www.w3.org/2000/svg" width="${S}" height="${S}" viewBox="0 0 ${S} ${S}"><rect width="${S}" height="${S}" fill="#a29f5b"/>${sp}<path d="M${c} 0V${S}M0 ${c}H${S}" stroke="#c3397a" stroke-width="1.7"/><path d="${starPath(c,c,14,3.1)}" fill="#c3397a"/></svg>`;
+ const fl=(cx,cy,pr,col)=>{let s="";for(let k=0;k<6;k++){const a=k*Math.PI/3+.3;s+=`<circle cx="${(cx+pr*1.05*Math.cos(a)).toFixed(1)}" cy="${(cy+pr*1.05*Math.sin(a)).toFixed(1)}" r="${pr.toFixed(1)}" fill="${col}"/>`}return s+`<circle cx="${cx}" cy="${cy}" r="${(pr*.9).toFixed(1)}" fill="#fbf3dc"/>`};
+ const daisy=`<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64"><rect width="64" height="64" fill="#cf7686"/>${fl(16,16,4.2,"#f6d3cf")}${fl(48,16,3,"#c3cb7a")}${fl(16,48,3.1,"#f3bd98")}${fl(48,48,4.2,"#c3cb7a")}${fl(32,32,2.4,"#f6d3cf")}${fl(0,32,2.2,"#f3bd98")}${fl(64,32,2.2,"#f3bd98")}</svg>`;
+ const cr="#f4e6d1";let lace=`<svg xmlns="http://www.w3.org/2000/svg" width="40" height="26" viewBox="0 0 40 26"><g stroke="${cr}" stroke-width=".8" fill="none" opacity=".8">`;
+ for(let y=0;y<=16;y+=4)lace+=`<path d="M0 ${y}H40"/>`;for(let x=0;x<40;x+=4)lace+=`<path d="M${x} 0V16"/>`;
+ lace+=`<path d="M0 16Q10 27 20 16Q30 27 40 16"/></g><g fill="${cr}" opacity=".8">`+[[0,0],[2,0],[4,0],[6,0],[8,0],[4,1],[5,1],[3,2],[4,2],[5,2],[6,2],[4,3],[5,3]].map(([x,y])=>`<rect x="${x*4}" y="${y*4}" width="4" height="4"/>`).join("")+`<circle cx="10" cy="22" r="1.4"/><circle cx="30" cy="22" r="1.4"/></g></svg>`;
+ const grain=`<svg xmlns="http://www.w3.org/2000/svg" width="180" height="180"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 .36 0 0 0 0 .1 0 0 0 0 .2 0 0 0 .11 0"/></filter><rect width="100%" height="100%" filter="url(#n)"/></svg>`;
+ const st=document.documentElement.style;
+ st.setProperty("--tile-star",enc(star));st.setProperty("--tile-daisy",enc(daisy));st.setProperty("--lace",enc(lace));st.setProperty("--grain",enc(grain));
+ const ls=$("#logostar");if(ls)ls.setAttribute("d",starPath(0,0,13,3));
+ $("#gate").innerHTML=gateSVG();
+ const DIV=stitch(96,20,divDraw),MED=stitch(33,33,medDraw);
+ $$("[data-st]").forEach(e=>{e.outerHTML=e.dataset.st==="med"?MED.replace('class="st"','class="st"'):DIV});
+ window.__ST={DIV,MED};
+}
+function spiralPts(cx,cy,r0,turns,a0,dir){const p=[],T=turns*2*Math.PI;for(let t=0;t<=T;t+=.13){const r=r0*(1-.8*t/T),a=a0+dir*t;p.push([cx+r*Math.cos(a),cy+r*Math.sin(a)])}return p}
+const pl=p=>p.map(q=>q[0].toFixed(1)+" "+q[1].toFixed(1)).join("L");
+function gateSVG(){
+ const s1=spiralPts(455,80,36,1.55,Math.PI,1),s2=spiralPts(318,96,26,1.4,-Math.PI/2,-1),s3=spiralPts(150,118,15,1.3,-Math.PI/2,-1),s4=spiralPts(236,64,11,1.2,0,-1);
+ const d=[`M500 146C484 126 ${s1[0][0].toFixed(1)} 116 ${s1[0][0].toFixed(1)} ${s1[0][1].toFixed(1)}L${pl(s1)}`,
+  `M384 146C384 104 352 70 318 70L${pl(s2)}`,`M196 146C196 116 178 103 150 103L${pl(s3)}`,
+  `M290 118C270 84 262 64 247 64L${pl(s4)}`,"M12 150V62","M12 146H500","M12 146C250 6 750 6 988 146"].join("");
+ const leaves=[[402,112,-40],[372,88,-70],[214,126,-30],[268,92,-110],[432,40,-160]].map(([x,y,a])=>`<path d="M0 0q7-9 16-4q-7 9-16 4z" transform="translate(${x} ${y}) rotate(${a})" fill="#bdb975"/>`).join("");
+ const deco=`<g id="gd">${leaves}<circle cx="12" cy="54" r="8" fill="#f2e3cb"/><rect x="379" y="138" width="10" height="9" rx="2" fill="#c9a868"/><rect x="191" y="138" width="10" height="9" rx="2" fill="#c9a868"/></g>`;
+ return `<g fill="none" stroke-linecap="round" stroke-linejoin="round"><g stroke="rgba(25,0,14,.4)" stroke-width="5" transform="translate(2 3)"><use href="#gl"/><use href="#gl" transform="matrix(-1 0 0 1 1000 0)"/></g><g stroke="#f2e3cb" stroke-width="4.5"><g id="gl"><path d="${d}"/></g><use href="#gl" transform="matrix(-1 0 0 1 1000 0)"/></g>${deco}<use href="#gd" transform="matrix(-1 0 0 1 1000 0)"/><path d="M500 6L508 22L500 38L492 22Z" fill="#f2e3cb"/><circle cx="500" cy="46" r="3.5" fill="#c9a868"/></g>`;
+}
+function ctxSpiral(x,cx,cy,r0,turns,a0,dir){const T=turns*2*Math.PI;x.beginPath();for(let t=0;t<=T;t+=.12){const r=r0*(1-.78*t/T),a=a0+dir*t,px=cx+r*Math.cos(a),py=cy+r*Math.sin(a);t?x.lineTo(px,py):x.moveTo(px,py)}x.stroke()}
+function divDraw(x){x.scale(4/3,4/3);x.lineWidth=1.25;const half=()=>{x.beginPath();x.moveTo(32.5,7.5);x.bezierCurveTo(28,2.6,22,12.4,16.6,7.5);x.stroke();ctxSpiral(x,11,7.5,5.4,1.45,0,1);ctxSpiral(x,25,3.2,2.2,1,Math.PI/2,-1)};
+ half();x.save();x.translate(72,0);x.scale(-1,1);half();x.restore();x.beginPath();x.moveTo(36,2.4);x.lineTo(39.6,7.5);x.lineTo(36,12.6);x.lineTo(32.4,7.5);x.closePath();x.fill()}
+function medDraw(x){x.lineWidth=1.25;x.translate(16.5,16.5);for(let k=0;k<4;k++){x.save();x.rotate(k*Math.PI/2);x.beginPath();x.moveTo(0,-3);x.lineTo(0,-8);x.stroke();ctxSpiral(x,-3.8,-10.6,3.3,1.2,0,-1);ctxSpiral(x,3.8,-10.6,3.3,1.2,Math.PI,1);x.fillRect(-.7,-15.2,1.4,1.6);x.restore()}
+ x.beginPath();x.moveTo(0,-2.6);x.lineTo(2.6,0);x.lineTo(0,2.6);x.lineTo(-2.6,0);x.closePath();x.fill()}
+function stitch(w,h,draw){try{const cv=document.createElement("canvas");cv.width=w;cv.height=h;const x=cv.getContext("2d");if(!x)return"";x.strokeStyle="#000";x.fillStyle="#000";x.lineCap="round";x.lineJoin="round";draw(x);
+ const d=x.getImageData(0,0,w,h).data;let r="";for(let j=0;j<h;j++)for(let i=0;i<w;i++)if(d[(j*w+i)*4+3]>95)r+=`M${i}.1 ${j}.1h.8v.8h-.8z`;
+ return `<svg class="st" viewBox="0 0 ${w} ${h}" aria-hidden="true"><path d="${r}" fill="currentColor"/></svg>`}catch(e){return""}}
+
+/* ---------- tavolo ---------- */
+let lastW=0;
+function layoutSpread(){
+ const wrap=$("#spreadwrap"),el=$("#spread");const W=wrap.clientWidth;if(!W)return;
+ const s=sp(),xs=s.pos.map(p=>p.x),ys=s.pos.map(p=>p.y),mx=Math.min(...xs),my=Math.min(...ys);
+ const spanX=Math.max(...xs)-mx+1,spanY=Math.max(...ys)-my+1;
+ const maxH=Math.max(260,innerHeight*(s.pos.length>7?.62:.5));
+ const w=Math.max(30,Math.min(W/spanX,150,maxH/((spanY+.2)*12/7))),h=w*12/7;
+ const compact=w<76;
+ el.classList.toggle("compact",compact);
+ el.style.width=(spanX*w)+"px";el.style.height=(spanY*h+(compact?6:26))+"px";
+ el.innerHTML=s.pos.map((p,i)=>slotHTML(p,i,(p.x-mx)*w,(p.y-my)*h,w,h)).join("");
+ markSlots();fitStick();
+}
+function slotHTML(p,i,x,y,w,h){
+ const d=drawnAt(i),c=d&&BY[d.id];const up=c&&(R.mode==="fisico"||i<R.shown);
+ const inner=c?`<span class="c3d${up?" up":""}${d.r?" rev":""}"><span class="face back" style="--ts:${Math.round(w/5)}px"></span><span class="face front"><img src="${img(c,w<=88)}" alt=""></span></span>`:`<span class="ph"></span>`;
+ return `<button type="button" class="slot${p.rot?" cross":""}" style="left:${x.toFixed(1)}px;top:${y.toFixed(1)}px;width:${w.toFixed(1)}px;height:${h.toFixed(1)}px" data-i="${i}">${inner}<span class="num">${i+1}</span><span class="lab">${esc(p.n)}</span></button>`;
+}
+function markSlots(){
+ const s=sp();
+ $$("#spread .slot").forEach(el=>{const i=+el.dataset.i,d=drawnAt(i),c=d&&BY[d.id],up=c&&(R.mode==="fisico"||i<R.shown);
+  el.classList.toggle("cur",R.step==="rivela"&&i===R.cur&&!!up);
+  el.classList.toggle("next",R.step==="rivela"&&R.mode==="app"&&i===R.shown);
+  const lab=`${i+1}. ${s.pos[i].n}${up?": "+c.it+(d.r?", rovesciata":""):""}`;el.setAttribute("aria-label",lab);el.title=lab});
+}
+const stackHTML=(cls="")=>`<div class="stack ${cls}" id="stack">${'<span class="b back"></span>'.repeat(6)}</div>`;
+function renderDeck0(){
+ const z=$("#deckzone"),n=NP();
+ if(R.step==="rivela"&&R.mode==="fisico"||R.step==="sintesi"){z.innerHTML=`<p class="tcap">Tocca una carta sul tavolo per rileggerla.</p>`;fitStick();return}
+ if(R.mode==="fisico"){z.innerHTML=R.step==="domanda"||R.step==="schema"?`${stackHTML()}<p class="tcap">Puoi pescare qui oppure usare il tuo mazzo: lo sceglierai nello schema.</p>`:`<p class="tcap">Stai usando il tuo mazzo: disponi le carte come vedi qui sopra, nell'ordine dei numeri.</p>`;return}
+ if(R.step==="mescola"){
+  if(R.cutting){z.innerHTML=`<p class="tcap">Scegli un mazzetto: andrà in cima al mazzo.</p><div class="piles">${[0,1,2].map(k=>`<button type="button" class="pile" data-pile="${k}" aria-label="Mazzetto ${k+1}"><span class="b back"></span><span class="b back"></span><span class="b back"></span></button>`).join("")}</div>`;return}
+  z.innerHTML=`${stackHTML()}<p class="tcap">${R.shuf?`Mescolato ${R.shuf} ${R.shuf===1?"volta":"volte"}. Continua finché lo senti, poi taglia.`:"Tieni a mente la domanda e mescola."}</p><div class="trow"><button type="button" class="tbtn pri" data-act="shuffle">Mescola</button><button type="button" class="tbtn" data-act="cut"${R.shuf?"":" disabled"}>Taglia il mazzo</button></div>`;return}
+ if(R.step==="pesca"){
+  const left=n-R.drawn.length;
+  z.innerHTML=`<p class="tcap">${left?`Scegli ${left===1?"ancora una carta":`ancora ${left} carte`} dal ventaglio, d'istinto.`:"Tutte le carte sono sul tavolo."}</p><div class="fan" id="fan">${R.deck.map((o,k)=>`<button type="button" class="fc back${R.taken.includes(k)?" taken":""}" data-k="${k}" style="--r:${(((k*37)%7)-3)*.9}deg" aria-label="Carta coperta ${k+1}"></button>`).join("")}</div>`;return}
+ if(R.step==="rivela"&&R.shown<n){z.innerHTML=`<div class="trow"><button type="button" class="tbtn pri" data-act="reveal">Gira la carta ${R.shown+1}</button></div><p class="tcap">Prima di leggere, osserva l'immagine: cosa ti colpisce?</p>`;return}
+ if(R.step==="rivela"||R.step==="sintesi"){z.innerHTML=`<p class="tcap">Tocca una carta sul tavolo per rileggerla.</p>`;return}
+ z.innerHTML=`${stackHTML()}<p class="tcap">Il mazzo è pronto: 78 carte. Tocca una posizione per sapere cosa racconta.</p>`;
+}
+function renderDeck(){renderDeck0();fitStick()}
+
+/* ---------- pannello ---------- */
+function stepsHTML(){const k=STEPS.findIndex(s=>s[0]===R.step);return `<ol class="steps" aria-label="Fasi della lettura">${STEPS.map(([id,l],i)=>`<li class="${i<k?"done":i===k?"on":""}"${i===k?' aria-current="step"':""}>${l}</li>`).join("")}</ol>`}
+const temaLines=c=>R.tema==="amore"?`<p><b>In amore.</b> ${esc(c.amo)}</p>`:R.tema==="lavoro"?`<p><b>Nel lavoro.</b> ${esc(c.lav)}</p>`:`<p><b>In amore.</b> ${esc(c.amo)}</p><p><b>Nel lavoro.</b> ${esc(c.lav)}</p>`;
+function miniSVG(s){const xs=s.pos.map(p=>p.x),ys=s.pos.map(p=>p.y),mx=Math.min(...xs),my=Math.min(...ys),sx=Math.max(...xs)-mx+1,sy=Math.max(...ys)-my+1,u=Math.min(64/sx,44/(sy*12/7)),hh=u*12/7;
+ return `<svg class="mini" viewBox="0 0 ${(sx*u).toFixed(1)} ${(sy*hh).toFixed(1)}" aria-hidden="true">${s.pos.map(p=>{const x=(p.x-mx)*u+u*.07,y=(p.y-my)*hh+hh*.07,w=u*.86,h=hh*.86;return `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" rx="1.4"${p.rot?` transform="rotate(90 ${(x+w/2).toFixed(1)} ${(y+h/2).toFixed(1)})" opacity=".75"`:""}/>`}).join("")}</svg>`}
+function exHTML(){return (ESEMPI[R.tema]||ESEMPI.generale).map(x=>`<button type="button" class="chip" data-act="ex">${esc(x)}</button>`).join("")}
+function cardOpts(sel,i){const used=new Set(R.drawn.map((d,j)=>j!==i&&d?d.id:null));const grp=(l,list)=>`<optgroup label="${l}">${list.map(c=>`<option value="${c.id}"${c.id===sel?" selected":""}${used.has(c.id)?" disabled":""}>${esc(c.it)}</option>`).join("")}</optgroup>`;
+ return `<option value="">Scegli la carta…</option>`+grp("Arcani maggiori",CARDS.filter(c=>c.maj))+["w","c","s","p"].map(k=>grp(SUITS[k].name,CARDS.filter(c=>c.suit===k))).join("")}
+
+function renderPanel(){
+ const g=$("#guida"),s=sp(),n=s.pos.length;let h=stepsHTML();
+ const qr=R.q.trim()?`<p class="qrecap">«${esc(R.q.trim())}»</p>`:"";
+ if(R.step==="domanda"){
+  h+=`<h2>Cosa vuoi chiedere alle carte?</h2><p>Prenditi un momento. Fai tre respiri lenti e pensa a ciò che ti sta a cuore. Le domande più utili sono aperte e ti rimettono al centro: «cosa devo capire di…», «come posso…», invece di «succederà…?».</p>
+  <label class="lbl" for="q">La tua domanda</label><textarea id="q" placeholder="Per esempio: cosa mi serve sapere sul mio momento lavorativo?">${esc(R.q)}</textarea>
+  <div class="chips" id="exs">${exHTML()}</div>
+  <p class="lbl">Il tema della lettura</p><div class="seg" role="radiogroup" aria-label="Tema">${TEMI.map(([k,l])=>`<label><input type="radio" name="tema" value="${k}"${R.tema===k?" checked":""}><span>${l}</span></label>`).join("")}</div>
+  <div class="row"><button type="button" class="btn pri" data-act="go" data-to="schema">Avanti: scegli lo schema</button><button type="button" class="btn" data-act="quick">Solo la carta del giorno</button></div>`;
+ }else if(R.step==="schema"){
+  h+=`<h2>Scegli lo schema</h2><p>Lo schema è la mappa della lettura: ogni posizione dà alla carta una domanda precisa. Per cominciare bastano tre carte; la Croce celtica è per le questioni importanti.</p>
+  <div class="opts" role="radiogroup" aria-label="Schema">${SPREADS.map(o=>`<label class="opt"><input type="radio" name="spread" value="${o.k}"${o.k===R.spread?" checked":""}><span class="oc">${miniSVG(o)}<span><b>${o.name}</b>${o.temi.includes(R.tema)?`<span class="tag">adatto al tema</span>`:""}<small>${o.pos.length} ${o.pos.length>1?"carte":"carta"} · ${esc(o.d)}</small></span></span></label>`).join("")}</div>
+  <p class="lbl">Come peschi</p><div class="seg" role="radiogroup" aria-label="Come peschi"><label><input type="radio" name="mode" value="app"${R.mode==="app"?" checked":""}><span>Pesco qui, nell'app</span></label><label><input type="radio" name="mode" value="fisico"${R.mode==="fisico"?" checked":""}><span>Uso il mio mazzo</span></label></div>
+  <label class="sw" style="margin-top:12px"><input type="checkbox" id="rev"${R.rev?" checked":""}><span>Includi carte rovesciate</span></label>
+  <div class="row"><button type="button" class="btn pri" data-act="go" data-to="mescola">Avanti: mescola</button><button type="button" class="btn" data-act="go" data-to="domanda">Indietro</button></div>`;
+ }else if(R.step==="mescola"){
+  if(R.mode==="fisico"){
+   h+=`<h2>Mescola il tuo mazzo</h2>${qr}<ol class="howto"><li>Mescola con calma tenendo a mente la domanda.${R.rev?" Per ottenere carte rovesciate, sparpaglia le carte sul tavolo e mescolale con le mani, così alcune si girano.":""}</li><li>Taglia il mazzo con la mano sinistra in tre mazzetti e ricomponilo nell'ordine che senti.</li><li>Prendi le prime ${n===1?"carta":n+" carte"} dalla cima e ${n===1?"posala":"disponile"} come vedi sul tavolo, seguendo i numeri.</li>${R.rev?"<li>Gira ogni carta di lato, come la pagina di un libro: così non ne cambi il verso. Se appare capovolta verso di te, è rovesciata.</li>":""}</ol>
+   <div class="row"><button type="button" class="btn pri" data-act="go" data-to="pesca">Ho disposto le carte</button><button type="button" class="btn" data-act="go" data-to="schema">Indietro</button></div>`;
+  }else{
+   h+=`<h2>${R.cutting?"Scegli un mazzetto":"Mescola e taglia"}</h2>${qr}<p>${R.cutting?"Il mazzo è diviso in tre. Scegli d'istinto il mazzetto che ti chiama: andrà in cima, e da lì pescherai.":"Tieni la domanda in mente mentre mescoli sul tavolo. Non c'è un numero giusto di volte: fermati quando lo senti."}</p>
+   <p>${R.cutting?"":"Quando senti che è il momento, taglia il mazzo. La tradizione vuole che si usi la mano sinistra, la mano del cuore, e che si divida il mazzo in tre."}</p>
+   <p class="count">${R.shuf?`Mescolato ${R.shuf} ${R.shuf===1?"volta":"volte"}`:"Non ancora mescolato"}${R.rev?" · le carte rovesciate sono incluse":""}</p>
+   <div class="row"><button type="button" class="btn" data-act="go" data-to="schema">Indietro</button></div>`;
+  }
+ }else if(R.step==="pesca"){
+  if(R.mode==="fisico"){
+   const all=s.pos.every((p,i)=>drawnAt(i));
+   h+=`<h2>Inserisci le tue carte</h2><p>Per ogni posizione scegli la carta che hai pescato${R.rev?" e indica se è rovesciata":""}. Le vedrai comparire sul tavolo.</p>
+   ${s.pos.map((p,i)=>{const d=drawnAt(i);return `<div class="pick"><label for="pk${i}"><span class="nb">${i+1}</span>${esc(p.n)}</label><select id="pk${i}" data-pick="${i}">${cardOpts(d?d.id:"",i)}</select>${R.rev?`<label class="sw"><input type="checkbox" id="pr${i}" data-rev="${i}"${d&&d.r?" checked":""}><span>Rovesciata</span></label>`:""}</div>`}).join("")}
+   <div class="row"><button type="button" class="btn pri" id="leggi" data-act="go" data-to="rivela"${all?"":" disabled"}>Leggi le carte</button><button type="button" class="btn" data-act="go" data-to="mescola">Indietro</button></div>`;
+  }else{
+   h+=`<h2>Pesca ${n===1?"una carta":n+" carte"}</h2>${qr}<p>Scorri il ventaglio sul tavolo e lasciati guidare dall'istinto: non esiste una carta sbagliata. Le carte prenderanno posto nell'ordine in cui le scegli.</p>
+   <ul class="checklist">${s.pos.map((p,i)=>`<li class="${R.drawn[i]?"ok":""}"><i>${R.drawn[i]?"✓":i+1}</i>${esc(p.n)}</li>`).join("")}</ul>
+   <div class="row"><button type="button" class="btn" data-act="undodraw"${R.drawn.length?"":" disabled"}>Rimetti nel mazzo l'ultima</button></div>`;
+  }
+ }else if(R.step==="rivela"){
+  const lastUp=R.mode==="app"?R.shown:n;
+  if(lastUp===0){h+=`<h2>Rivela le carte</h2>${qr}<p>Le carte sono coperte sul tavolo. Girale una alla volta, nell'ordine dei numeri. Prima di leggere il significato, guarda l'immagine e nota cosa ti colpisce: è la parte più personale della lettura.</p><div class="row"><button type="button" class="btn pri" data-act="reveal">Gira la carta 1</button></div>`}
+  else{
+   const i=Math.min(R.cur,lastUp-1),d=drawnAt(i),c=BY[d.id],p=s.pos[i];
+   h+=`<p class="posk" style="margin-top:12px">Posizione ${i+1} di ${n} · <b>${esc(p.n)}</b></p><p>${esc(p.m)}</p>
+   <div class="cardhead"><img src="${img(c,true)}" alt="" class="${d.r?"rev":""}"><div><h3>${esc(c.it)}</h3><p class="or"><b>${d.r?"Rovesciata":"Dritta"}</b> · ${esc(sub(c))}</p></div></div>
+   <ul class="kw">${kws(c,d.r).map(k=>`<li>${esc(k)}</li>`).join("")}</ul><p>${esc(d.r?c.rv:c.up)}</p>${temaLines(c)}
+   ${p.h?`<p class="nota">${esc(p.h)}</p>`:""}${d.r?`<p class="nota">Carta rovesciata: chiediti anche se la sua energia è bloccata, vissuta solo dentro di te o in eccesso.</p>`:""}
+   <p class="cons">${esc(c.con)}</p><p class="ask"><b>Chiediti:</b> ${esc(p.q)}</p>
+   <div class="row">${R.mode==="app"&&i===R.shown-1&&R.shown<n?`<button type="button" class="btn pri" data-act="reveal">Gira la carta ${R.shown+1}</button>`:i<lastUp-1?`<button type="button" class="btn pri" data-act="cur" data-d="1">Carta successiva</button>`:`<button type="button" class="btn pri" data-act="go" data-to="sintesi">Vai alla sintesi</button>`}
+   ${i>0?`<button type="button" class="btn" data-act="cur" data-d="-1">Precedente</button>`:""}<button type="button" class="btn" data-act="open" data-id="${c.id}" data-r="${d.r?1:0}">Scheda completa</button></div>`;
+  }
+ }else if(R.step==="sintesi"){h+=sintesiHTML()}
+ g.innerHTML=h;
+}
+
+/* ---------- sintesi ---------- */
+function analysis(){
+ const s=sp(),L=s.pos.map((p,i)=>{const d=drawnAt(i);return d?{p,i,r:!!d.r,c:BY[d.id]}:null}).filter(Boolean),n=L.length;
+ const cnt={m:0,w:0,c:0,s:0,p:0};L.forEach(x=>cnt[x.c.suit]++);
+ const obs=[],revN=L.filter(x=>x.r).length,courts=L.filter(x=>!x.c.maj&&x.c.n>10);
+ if(n===1)obs.push(cnt.m?{t:"Un messaggio profondo",d:"È uscito un arcano maggiore: la carta parla di un tema importante del tuo percorso, più che di un fatto della giornata."}:{t:"Un messaggio concreto",d:"È uscito un arcano minore: il messaggio riguarda la vita di tutti i giorni, qualcosa su cui puoi agire subito."});
+ else{const r=cnt.m/n;
+  obs.push(r>=.5?{t:"Una questione profonda",d:`${cnt.m} carte su ${n} sono arcani maggiori. La situazione tocca temi importanti del tuo percorso e forze più grandi delle scelte quotidiane: non tutto dipende da te, ma puoi scegliere come attraversarla.`}:cnt.m===0?{t:"Tutto passa dalle tue scelte",d:"Nessun arcano maggiore: la questione riguarda la vita di tutti i giorni e le tue azioni possono cambiarne il corso in modo diretto."}:{t:"Tra destino e scelte",d:`${cnt.m} ${cnt.m===1?"arcano maggiore":"arcani maggiori"} e ${n-cnt.m} minori: ci sono temi profondi in gioco, ma gran parte della situazione passa da ciò che fai ogni giorno.`});
+  const ks=["w","c","s","p"],mx=Math.max(...ks.map(k=>cnt[k])),top=ks.filter(k=>cnt[k]===mx);
+  const DOM={w:["Domina il Fuoco","Prevalgono i Bastoni: azione, desiderio, progetti, energia. La risposta passa da ciò che vuoi fare e dal coraggio di cominciare."],c:["Domina l'Acqua","Prevalgono le Coppe: emozioni, relazioni, intuizione. Il cuore della questione è affettivo, anche se sembra pratico."],s:["Domina l'Aria","Prevalgono le Spade: pensieri, parole, decisioni, conflitti. Attenzione alla mente che rimugina: chiarezza e comunicazione sono la chiave."],p:["Domina la Terra","Prevalgono i Denari: lavoro, denaro, corpo, casa. La questione è concreta e chiede passi pratici e pazienza."]};
+  if(mx>=2&&top.length===1&&mx>=n/3)obs.push({t:DOM[top[0]][0],d:DOM[top[0]][1]});
+  const MISS={w:"nessun Bastone: forse manca slancio, o la questione non si risolve facendo di più",c:"nessuna Coppa: chiediti se stai ascoltando le emozioni",s:"nessuna Spada: forse è il momento di sentire più che di analizzare",p:"nessun Denaro: chiediti come portare la questione a terra, in passi concreti"};
+  const miss=ks.filter(k=>!cnt[k]);if(n>=5&&miss.length&&miss.length<4)obs.push({t:miss.length===1?`Manca ${{w:"il Fuoco",c:"l'Acqua",s:"l'Aria",p:"la Terra"}[miss[0]]}`:"Elementi assenti",d:miss.map(k=>MISS[k]).join("; ").replace(/^./,m=>m.toUpperCase())+"."});
+  if(courts.length>=2)obs.push({t:"Molte persone in scena",d:`${courts.length} figure di corte: altre persone hanno un ruolo, oppure diverse parti di te dicono la loro. Chiediti chi riconosci in ciascuna.`});
+  else if(courts.length===1)obs.push({t:"Una figura di corte",d:`${courts[0].c.it}: può essere una persona reale, una parte di te o un atteggiamento da adottare.`});
+  if(R.rev&&n>=3){if(revN/n>=.5)obs.push({t:"Energie trattenute",d:`${revN} carte su ${n} sono rovesciate: qualcosa è bloccato, rallentato o vissuto solo dentro di te. Prima di agire fuori, guarda dentro.`});else if(!revN)obs.push({t:"Energie libere",d:"Nessuna carta rovesciata: le energie scorrono senza grandi resistenze."})}
+  const byN={};L.filter(x=>!x.c.maj).forEach(x=>byN[x.c.n]=(byN[x.c.n]||0)+1);
+  const rep=Object.entries(byN).filter(([,v])=>v>=2);
+  if(rep.length)obs.push({t:rep.length===1?"Un numero che ritorna":"Numeri che ritornano",d:rep.map(([k,v])=>`${v} ${PLUR[k]}: ${NUMMEAN[k]}`).join(" ")});
+ }
+ let sum=L.reduce((a,x)=>a+(x.c.maj?x.c.n:(x.c.n<=10?x.c.n:0)),0),q=sum;
+ while(q>22)q=String(q).split("").reduce((a,b)=>a+ +b,0);
+ const qc=sum>0?MAJ(q===22?0:q):null;
+ return {L,n,cnt,obs,sum,q,qc};
+}
+function sintesiHTML(){
+ const s=sp(),A=analysis(),dt=new Date().toLocaleDateString("it-IT",{weekday:"long",day:"numeric",month:"long"});
+ const B=[["m","Arcani maggiori"],["w","Bastoni"],["c","Coppe"],["s","Spade"],["p","Denari"]];
+ return `<h2>La sintesi</h2>${R.q.trim()?`<p class="qrecap">«${esc(R.q.trim())}»</p>`:""}<p class="count">${esc(s.name)} · ${esc(dt)}</p>
+ <h3>Il racconto delle carte</h3><ol class="racconto">${A.L.map(x=>`<li><button type="button" class="rc" data-act="open" data-id="${x.c.id}" data-r="${x.r?1:0}"><img src="${img(x.c,true)}" alt="" class="${x.r?"rev":""}"><span><em>${x.i+1}. ${esc(x.p.n)}</em><strong>${esc(x.c.it)}</strong>${x.r?" <em style='display:inline'>· rovesciata</em>":""}<small>${esc(kws(x.c,x.r).slice(0,3).join(", "))}. ${esc(x.c.con)}</small></span></button></li>`).join("")}</ol>
+ ${A.n>=3?`<h3>Com'è composta</h3><div class="bars">${B.map(([k,l])=>`<div class="bar"><span>${l}</span><i><b style="width:${(A.cnt[k]/A.n*100).toFixed(1)}%;background:var(--c-${k})"></b></i><span>${A.cnt[k]}</span></div>`).join("")}</div>`:""}
+ <h3>Cosa dice l'insieme</h3>${A.obs.map(o=>`<div class="obs"><b>${esc(o.t)}</b><p>${esc(o.d)}</p></div>`).join("")}
+ ${A.qc&&A.n>1?`<button type="button" class="quint" data-act="open" data-id="${A.qc.id}" data-r="0"><img src="${img(A.qc,true)}" alt=""><span><small>La carta della quintessenza</small><b>${esc(A.qc.it)}</b><span class="qp">I numeri delle carte sommano ${A.sum}${A.sum!==A.q?`, che si riduce a ${A.q}`:""}: è il filo che lega la lettura. ${esc(A.qc.con)}</span></span></button>`:""}
+ <h3>Per riflettere</h3><ul class="refl"><li>Quale carta ti ha colpito di più, prima ancora di leggerne il significato?</li><li>C'è una carta che ti ha dato fastidio? Spesso è quella che ha più da dirti.</li><li>${A.L.length?esc(A.L[A.L.length-1].p.q):""}</li><li>Cosa farai di diverso dopo questa lettura?</li></ul>
+ <label class="lbl" for="note">Le tue note</label><textarea id="note" placeholder="Cosa senti, cosa ti torna, cosa no…">${esc(R.note)}</textarea>
+ <div class="row"><button type="button" class="btn pri" data-act="save"${R.saved?" disabled":""}>${R.saved?"Salvata nel diario":"Salva nel diario"}</button><button type="button" class="btn" data-act="copy">Copia il testo</button><button type="button" class="btn" data-act="new">Nuova lettura</button></div>
+ ${R.copy?`<textarea class="copyfb" readonly aria-label="Testo della lettura">${esc(R.copy)}</textarea>`:""}`;
+}
+function readingText(){const s=sp(),A=analysis();let t=`Il giardino degli arcani · ${s.name}\n`;if(R.q.trim())t+=`Domanda: ${R.q.trim()}\n`;t+="\n";
+ A.L.forEach(x=>{t+=`${x.i+1}. ${x.p.n}: ${x.c.it}${x.r?" (rovesciata)":""}\n   ${kws(x.c,x.r).slice(0,4).join(", ")}\n   ${x.r?x.c.rv:x.c.up}\n\n`});
+ A.obs.forEach(o=>t+=`${o.t}. ${o.d}\n`);if(A.qc&&A.n>1)t+=`\nQuintessenza: ${A.qc.it}. ${A.qc.con}\n`;if(R.note.trim())t+=`\nNote: ${R.note.trim()}\n`;return t}
+
+/* ---------- flusso ---------- */
+function renderAll(){layoutSpread();renderDeck();renderPanel()}
+function fitStick(){requestAnimationFrame(()=>{const t=$("#tavolo");if(t)t.classList.toggle("stick",!narrow()&&t.offsetHeight<innerHeight-24)})}
+function go(step){
+ const from=R.step;
+ if(step==="domanda"||step==="schema"){R.drawn=[];R.taken=[];R.shown=0;R.cut=false;R.cutting=false;R.saved=null;R.copy=""}
+ if(step==="mescola"&&R.mode==="app"){R.drawn=[];R.taken=[];R.shown=0;R.cut=false;R.cutting=false}
+ if(step==="rivela"){R.cur=R.mode==="fisico"?0:Math.max(0,R.shown-1);if(R.mode==="fisico")R.shown=NP()}
+ R.step=step;renderAll();
+ if(narrow()&&step!==from){const t=(R.mode==="app"&&["mescola","pesca","rivela"].includes(step))?$("#tavolo"):$("#guida");t.scrollIntoView({block:"start",behavior:RM.matches?"auto":"smooth"})}
+ else{const g=$("#guida");if(g.getBoundingClientRect().top<0)g.scrollIntoView({block:"start"})}
+}
+function reveal(){const n=NP();if(R.shown>=n)return;const i=R.shown;R.shown++;R.cur=i;const c3=$(`.slot[data-i="${i}"] .c3d`);if(c3)c3.classList.add("up");markSlots();renderDeck();renderPanel()}
+function fly(from,i,done){
+ const t=$(`.slot[data-i="${i}"]`);if(RM.matches||!from||!t||!from.animate){done();return}
+ const a=from.getBoundingClientRect(),b=t.getBoundingClientRect(),f=document.createElement("div");f.className="fly back";
+ Object.assign(f.style,{left:a.left+"px",top:a.top+"px",width:a.width+"px",height:a.height+"px"});document.body.appendChild(f);
+ const dx=b.left+b.width/2-(a.left+a.width/2),dy=b.top+b.height/2-(a.top+a.height/2),rot=t.classList.contains("cross")?90:0;
+ const an=f.animate([{transform:"none"},{transform:`translate(${dx}px,${dy}px) rotate(${rot}deg) scale(${t.offsetWidth/a.width},${t.offsetHeight/a.height})`}],{duration:480,easing:"cubic-bezier(.3,.7,.3,1)"});
+ an.onfinish=()=>{f.remove();done()};
+}
+function draw(k,el){const n=NP();if(R.taken.includes(k)||R.drawn.length>=n)return;R.taken.push(k);R.drawn.push(R.deck[k]);el.classList.add("taken");
+ const i=R.drawn.length-1;layoutSpread();const slot=$(`.slot[data-i="${i}"]`);if(slot)slot.style.visibility="hidden";
+ fly(el,i,()=>{if(slot)slot.style.visibility="";const z=$("#deckzone .tcap"),left=n-R.drawn.length;if(z)z.textContent=left?`Scegli ${left===1?"ancora una carta":`ancora ${left} carte`} dal ventaglio, d'istinto.`:"Tutte le carte sono sul tavolo.";renderPanel();if(!left)setTimeout(()=>{if(R.step==="pesca"&&R.drawn.length===n)go("rivela")},500)})}
+let tt;function toast(msg,label,fn){const t=$("#toast");t.innerHTML=`<span>${esc(msg)}</span>${label?`<button type="button">${esc(label)}</button>`:""}`;t.hidden=false;if(label)t.querySelector("button").onclick=()=>{t.hidden=true;fn()};clearTimeout(tt);tt=setTimeout(()=>{t.hidden=true},label?7000:4200)}
+
+/* ---------- scheda carta ---------- */
+let dlg={id:null,r:false};
+function renderCard(soft){
+ const c=BY[dlg.id];if(!c)return;const r=dlg.r,i=c.i,pv=CARDS[(i+77)%78],nx=CARDS[(i+1)%78];
+ const lab=c.maj?"Pianeta o segno":c.n===1?"Natura":c.n<=10?"Decano":"Aspetto elementale";
+ const fig=$("#schedain figure"),tx=$("#schedain .txt");
+ const T=`<p class="sub">${esc(sub(c))}</p><h2>${esc(fullName(c))}</h2><p class="en">${esc(enName(c))}</p>
+ <div class="orient" role="group" aria-label="Verso della carta"><button type="button" data-act="or" data-r="0" aria-pressed="${!r}">Dritta</button><button type="button" data-act="or" data-r="1" aria-pressed="${r}">Rovesciata</button></div>
+ <ul class="kw">${kws(c,r).map(k=>`<li>${esc(k)}</li>`).join("")}</ul><p>${esc(r?c.rv:c.up)}</p>
+ <p class="cons">${esc(c.con)}</p>
+ <div class="two"><div><h4>In amore</h4><p>${esc(c.amo)}</p></div><div><h4>Nel lavoro</h4><p>${esc(c.lav)}</p></div></div>
+ <h4>${r?"Dritta, per confronto":"Rovesciata, per confronto"}</h4><p><b>${esc(kws(c,!r).slice(0,4).join(", "))}.</b> ${esc(r?c.up:c.rv)}</p>
+ <h4>L'immagine</h4><p>${esc(c.sym)}</p>
+ <h4>Corrispondenze</h4><dl class="corr"><div><dt>Numero</dt><dd>${esc(numLabel(c))}</dd></div><div><dt>Elemento</dt><dd>${esc(c.el)}</dd></div><div><dt>${lab}</dt><dd>${esc(c.astro)}</dd></div><div><dt>${c.maj?"Gruppo":"Seme"}</dt><dd>${c.maj?"Arcani maggiori":esc(SUITS[c.suit].name)}</dd></div></dl>
+ <div class="row"><button type="button" class="btn" data-act="nav" data-id="${pv.id}">← ${esc(pv.it)}</button><button type="button" class="btn" data-act="nav" data-id="${nx.id}">${esc(nx.it)} →</button></div>`;
+ if(soft&&fig&&tx){fig.className=r?"rev":"";tx.innerHTML=T;return}
+ $("#schedain").innerHTML=`<button type="button" class="x" data-act="close" aria-label="Chiudi">×</button><div class="sch">
+ <figure class="${r?"rev":""}"><button type="button" data-act="flipc" aria-label="Capovolgi la carta"><img src="${img(c)}" alt="${esc(c.it)}, illustrazione del mazzo Rider-Waite-Smith"></button><figcaption>Tocca l'immagine per capovolgerla</figcaption></figure>
+ <div class="txt">${T}</div></div>`;
+}
+function openCard(id,r=false){if(!BY[id])return;dlg={id,r:!!r};renderCard();const d=$("#scheda");if(!d.open){try{d.showModal()}catch(e){d.setAttribute("open","")}}d.scrollTop=0;
+ if(view==="mazzo")try{history.replaceState(null,"","#carta-"+id)}catch(e){}}
+
+/* ---------- mazzo ---------- */
+let filt="tutte",query="";
+function buildGrid(){
+ const q=norm(query.trim());const list=CARDS.filter(c=>(filt==="tutte"||c.suit===filt)&&(!q||norm([c.it,c.alt,c.en,enName(c),c.ku,c.kr].join(" ")).includes(q)));
+ $("#grid").innerHTML=list.map(c=>`<button type="button" class="cardbtn" data-act="open" data-id="${c.id}" data-r="0"><img loading="lazy" src="${img(c,true)}" srcset="${img(c,true)} 176w, ${img(c)} 350w" sizes="(max-width:600px) 45vw, 190px" width="176" height="302" alt=""><b>${esc(c.it)}</b><small>${c.maj?ROM[c.n]+" · ":""}${esc(c.ku.split(", ").slice(0,3).join(", "))}</small></button>`).join("")||`<p>Nessuna carta trovata con «${esc(query)}». Prova con un'altra parola.</p>`;
+ $("#cnt").textContent=`${list.length} ${list.length===1?"carta":"carte"}`;
+ const si=$("#suitinfo");
+ if(filt==="tutte")si.textContent="22 arcani maggiori e 56 arcani minori divisi in quattro semi. Tocca una carta per aprire la sua scheda: significato dritto e rovesciato, amore, lavoro, simbologia e corrispondenze.";
+ else if(filt==="m")si.textContent="Gli arcani maggiori sono le grandi tappe e le forze archetipiche, dal Matto al Mondo. Quando escono in una lettura, la questione tocca il tuo percorso profondo.";
+ else{const S=SUITS[filt];si.textContent=`${S.name}, seme dell'elemento ${S.el}: ${S.amb}. Segni: ${S.segni}. Il lato d'ombra: ${S.ombra}.`}
+}
+
+/* ---------- chiavi ---------- */
+function buildChiavi(){
+ const f=MAJ(0);
+ const rows=[["Il mondo esterno","Dal Mago al Carro: imparare a stare nel mondo, con volontà, intuito, cura, regole, valori, scelte e conquiste.",1],["Il mondo interiore","Dalla Forza alla Temperanza: guardarsi dentro, accettare i cicli, la verità, la resa e la trasformazione, fino a ritrovare l'equilibrio.",8],["Il mondo dello spirito","Dal Diavolo al Mondo: attraversare l'ombra e il crollo per ritrovare speranza, luce, rinascita e compimento.",15]];
+ const mc=c=>`<button type="button" data-act="open" data-id="${c.id}" data-r="0"><img loading="lazy" src="${img(c,true)}" alt=""><em>${ROM[c.n]}</em><span>${esc(c.it)}<br>${MWORD[c.n]}</span></button>`;
+ $("#matto").innerHTML=`<div class="mzero">${mc(f)}<p>Il Matto non ha un posto fisso: è il viaggiatore che attraversa tutte le altre carte. Ogni volta che esce, qualcosa ricomincia.</p></div>`+rows.map(([t,d,s])=>`<div class="mrow"><div><h3>${t}</h3><p>${esc(d)}</p></div><div class="mcards">${[0,1,2,3,4,5,6].map(k=>mc(MAJ(s+k))).join("")}</div></div>`).join("");
+ $("#semi").innerHTML=["w","c","s","p"].map(k=>{const S=SUITS[k];return `<article class="suit" style="background:${S.bg}"><h3>${S.name}</h3><p class="el">${S.el}</p><dl><div><dt>Ambito</dt><dd>${esc(S.amb)}</dd></div><div><dt>Segni zodiacali</dt><dd>${S.segni}</dd></div><div><dt>Lato d'ombra</dt><dd>${S.ombra}</dd></div><div><dt>Nelle carte da gioco</dt><dd>${S.gioco}</dd></div></dl></article>`}).join("");
+ $("#nums").innerHTML=NUMS.map(([a,b,c],i)=>`<div><span class="n">${i?i+1:"A"}</span><b>${a} · ${b}</b><p>${c}</p></div>`).join("");
+ $("#cn").innerHTML=NUMS.map(([a,b],i)=>`<option value="${i+1}"${i===4?" selected":""}>${a} · ${b.toLowerCase()}</option>`).join("");
+ comb();
+ $("#schemi").innerHTML=SPREADS.map(s=>`<article><header>${miniSVG(s)}<h3>${s.name}</h3></header><p class="d">${s.pos.length} ${s.pos.length>1?"carte":"carta"} · ${esc(s.d)}</p><ol>${s.pos.map(p=>`<li><b>${esc(p.n)}</b>: ${esc(p.m)}</li>`).join("")}</ol></article>`).join("");
+}
+function comb(){const n=+$("#cn").value,k=$("#cs").value,c=CARDS.find(x=>x.suit===k&&x.n===n),N=NUMS[n-1],S=SUITS[k];if(!c)return;
+ $("#combres").innerHTML=`<button type="button" data-act="open" data-id="${c.id}" data-r="0" aria-label="Apri ${esc(c.it)}"><img src="${img(c,true)}" alt=""></button><div><p class="f">${N[0]} (${N[1].toLowerCase()}) + ${S.name} (${S.mat})</p><strong>${esc(c.it)}</strong><p>${esc(c.ku.split(", ").slice(0,4).join(", "))}.</p></div>`}
+
+/* ---------- diario ---------- */
+function renderDiario(){
+ const D=getD(),box=$("#diario");
+ if(!D.length){box.innerHTML=`<div class="empty">${window.__ST?window.__ST.MED:""}<h2>Il diario è ancora vuoto</h2><p>Alla fine di ogni lettura puoi salvarla qui, con le tue note. Comincia dalla carta del giorno: bastano due minuti.</p><a class="btn pri" href="#lettura">Inizia una lettura</a></div>`;return}
+ const freq={};D.forEach(e=>(e.cards||[]).forEach(d=>{if(d&&BY[d.id])freq[d.id]=(freq[d.id]||0)+1}));
+ const top=Object.entries(freq).sort((a,b)=>b[1]-a[1]).slice(0,6),mx=top.length?top[0][1]:1,tot=Object.values(freq).reduce((a,b)=>a+b,0);
+ const fmt=ts=>new Date(ts).toLocaleDateString("it-IT",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+ box.innerHTML=`<div class="dgrid"><div class="entries">${D.map(e=>{const s=SPREADS.find(x=>x.k===e.spread)||SPREADS[1];return `<article class="entry"><p class="date">${esc(fmt(e.ts))}</p><h3>${esc(s.name)}</h3>${e.q?`<p class="q">«${esc(e.q)}»</p>`:""}
+  <ul class="minis">${(e.cards||[]).map((d,i)=>{const c=d&&BY[d.id];return c?`<li><button type="button" data-act="open" data-id="${c.id}" data-r="${d.r?1:0}"><img src="${img(c,true)}" alt="" class="${d.r?"rev":""}"><span>${esc(s.pos[i]?s.pos[i].n:"")}<br><b>${esc(c.it)}</b>${d.r?" ·&nbsp;rov.":""}</span></button></li>`:""}).join("")}</ul>
+  <label class="lbl" for="n-${esc(e.id)}">Note</label><textarea id="n-${esc(e.id)}" data-note="${esc(e.id)}" placeholder="Com'è andata, rileggendola oggi?">${esc(e.note||"")}</textarea>
+  <div class="row"><button type="button" class="btn" data-act="reopen" data-id="${esc(e.id)}">Riapri sul tavolo</button><button type="button" class="btn" data-act="del" data-id="${esc(e.id)}">Elimina</button></div></article>`}).join("")}</div>
+  <aside class="stats"><h3>Le tue letture</h3><p class="big">${D.length}</p><p>${D.length===1?"lettura salvata":"letture salvate"}, ${tot} carte uscite in tutto.${mx>1?"":" Quando una carta uscirà più volte, la vedrai qui."}</p>
+  ${top.length&&mx>1?`<h3 style="font-size:20px;margin-top:8px">Le carte che tornano</h3><div class="bars">${top.map(([id,v])=>`<div class="bar" style="grid-template-columns:8.6em minmax(0,1fr) 1.6em"><span>${esc(BY[id].it)}</span><i><b style="width:${(v/mx*100).toFixed(0)}%;background:var(--c-${BY[id].suit})"></b></i><span>${v}</span></div>`).join("")}</div><p style="margin-top:10px">Una carta che ritorna spesso è un tema che ti sta accompagnando.</p>`:""}</aside></div>`;
+}
+
+/* ---------- viste ---------- */
+const VIEWS=["lettura","mazzo","chiavi","diario"];let view="lettura",built={};
+function showView(v){view=v;VIEWS.forEach(x=>{$("#v-"+x).hidden=x!==v});$$("nav a").forEach(a=>a.toggleAttribute("aria-current",a.getAttribute("href")==="#"+v)&&a.setAttribute("aria-current","page"));
+ if(v==="mazzo"&&!built.m){built.m=1;buildGrid()}if(v==="chiavi"&&!built.k){built.k=1;buildChiavi()}if(v==="diario")renderDiario();if(v==="lettura"){lastW=0;layoutSpread()}}
+function route(){const h=decodeURIComponent(location.hash.slice(1));const prev=view;
+ if(VIEWS.includes(h))showView(h);
+ else if(h.startsWith("carta-")&&BY[h.slice(6)]){showView("mazzo");openCard(h.slice(6))}
+ else if(h.startsWith("k-")){showView("chiavi");const el=document.getElementById(h);if(el)el.scrollIntoView()}
+ else showView("lettura");
+ if(prev!==view&&!h.startsWith("k-"))scrollTo(0,0)}
+
+/* ---------- eventi ---------- */
+document.addEventListener("click",e=>{
+ const slot=e.target.closest("#spread .slot");
+ if(slot){const i=+slot.dataset.i,p=sp().pos[i],d=drawnAt(i);
+  if(R.step==="rivela"){const lastUp=R.mode==="app"?R.shown:NP();if(i<lastUp){R.cur=i;markSlots();renderPanel()}else if(i===R.shown)reveal();else toast(`Gira prima la carta ${R.shown+1}.`)}
+  else if(R.step==="sintesi"&&d)openCard(d.id,d.r);
+  else if(R.step==="pesca"&&R.mode==="app")toast("Scegli le carte dal ventaglio qui sotto.");
+  else toast(`${i+1}. ${p.n}: ${p.m}`);return}
+ const fc=e.target.closest(".fc");if(fc){draw(+fc.dataset.k,fc);return}
+ const pile=e.target.closest(".pile");if(pile){const k=+pile.dataset.pile,a=22+rnd(10),b=a+22+rnd(10),P3=[R.deck.slice(0,a),R.deck.slice(a,b),R.deck.slice(b)];R.deck=[...P3[k],...P3.filter((x,j)=>j!==k).flat()];R.cut=true;R.cutting=false;go("pesca");return}
+ const b=e.target.closest("[data-act]");if(!b)return;const a=b.dataset.act;
+ if(a==="go")go(b.dataset.to);
+ else if(a==="quick"){R.spread="giorno";prefs.spread="giorno";savePrefs();go("mescola")}
+ else if(a==="ex"){R.q=b.textContent;const t=$("#q");if(t)t.value=R.q}
+ else if(a==="shuffle"){R.deck=shuffled(R.deck).map(o=>({id:o.id,r:R.rev&&rnd(2)===1}));R.shuf++;renderDeck();renderPanel();const st=$("#stack");if(st&&!RM.matches){st.classList.add("shuffling");setTimeout(()=>st.classList.remove("shuffling"),950)}}
+ else if(a==="cut"){if(!R.shuf)return;R.cutting=true;renderDeck();renderPanel();if(narrow())$("#tavolo").scrollIntoView({block:"start"})}
+ else if(a==="undodraw"){if(!R.drawn.length)return;R.drawn.pop();R.taken.pop();renderAll()}
+ else if(a==="reveal")reveal();
+ else if(a==="cur"){const lastUp=R.mode==="app"?R.shown:NP();R.cur=Math.max(0,Math.min(lastUp-1,R.cur+ +b.dataset.d));markSlots();renderPanel();const g=$("#guida");if(g.getBoundingClientRect().top<0)g.scrollIntoView({block:"start"})}
+ else if(a==="open")openCard(b.dataset.id,b.dataset.r==="1");
+ else if(a==="close")$("#scheda").close();
+ else if(a==="flipc"){dlg.r=!dlg.r;renderCard(true)}
+ else if(a==="or"){dlg.r=b.dataset.r==="1";renderCard(true)}
+ else if(a==="nav"){dlg={id:b.dataset.id,r:false};renderCard();$("#scheda").scrollTop=0;if(view==="mazzo")try{history.replaceState(null,"","#carta-"+dlg.id)}catch(err){}}
+ else if(a==="save"){if(R.saved)return;const id=Date.now().toString(36)+rnd(1e4).toString(36);const D=getD();D.unshift({id,ts:Date.now(),q:R.q.trim(),tema:R.tema,spread:R.spread,cards:sp().pos.map((p,i)=>drawnAt(i)),note:R.note});setD(D);R.saved=id;renderPanel();toast("Lettura salvata nel diario.","Apri il diario",()=>{location.hash="diario"})}
+ else if(a==="copy"){const t=readingText();const fb=()=>{R.copy=t;renderPanel();const x=$(".copyfb");if(x){x.focus();x.select()}toast("Seleziona il testo qui sotto e copialo.")};try{navigator.clipboard.writeText(t).then(()=>toast("Testo della lettura copiato."),fb)}catch(err){fb()}}
+ else if(a==="new"){const q=R.q;newReading();R.q="";go("domanda");scrollTo(0,0);if(q)toast("Il tavolo è di nuovo libero.")}
+ else if(a==="reopen"){const E=getD().find(x=>x.id===b.dataset.id);if(!E)return;newReading();Object.assign(R,{q:E.q||"",tema:E.tema||"generale",spread:E.spread,mode:"fisico",drawn:(E.cards||[]).map(d=>d&&BY[d.id]?{id:d.id,r:!!d.r}:null),note:E.note||"",saved:E.id});R.shown=NP();R.step="sintesi";location.hash="lettura";renderAll()}
+ else if(a==="del"){const D=getD(),k=D.findIndex(x=>x.id===b.dataset.id);if(k<0)return;const [rm]=D.splice(k,1);setD(D);renderDiario();toast("Lettura eliminata.","Annulla",()=>{const D2=getD();D2.splice(Math.min(k,D2.length),0,rm);setD(D2);renderDiario()})}
+});
+document.addEventListener("input",e=>{const t=e.target;
+ if(t.id==="q")R.q=t.value;
+ else if(t.id==="note"){R.note=t.value;if(R.saved){const D=getD(),E=D.find(x=>x.id===R.saved);if(E){E.note=t.value;setD(D)}}}
+ else if(t.dataset.note){const D=getD(),E=D.find(x=>x.id===t.dataset.note);if(E){E.note=t.value;setD(D)}}
+ else if(t.id==="cerca"){query=t.value;buildGrid()}});
+document.addEventListener("change",e=>{const t=e.target;
+ if(t.name==="tema"){R.tema=t.value;prefs.tema=t.value;savePrefs();const x=$("#exs");if(x)x.innerHTML=exHTML()}
+ else if(t.name==="spread"){R.spread=t.value;prefs.spread=t.value;savePrefs();R.drawn=[];R.taken=[];layoutSpread()}
+ else if(t.name==="mode"){R.mode=t.value;prefs.mode=t.value;savePrefs();R.drawn=[];R.taken=[];renderDeck();layoutSpread()}
+ else if(t.id==="rev"){R.rev=t.checked;prefs.rev=t.checked;savePrefs();R.deck=freshDeck(R.rev)}
+ else if(t.dataset.pick!==undefined||t.dataset.rev!==undefined){const i=+(t.dataset.pick??t.dataset.rev),sel=$("#pk"+i),rv=$("#pr"+i);
+  R.drawn[i]=sel&&sel.value?{id:sel.value,r:!!(rv&&rv.checked)}:null;for(let j=0;j<NP();j++)if(R.drawn[j]===undefined)R.drawn[j]=null;
+  $$("select[data-pick]").forEach(s2=>{const j=+s2.dataset.pick,used=new Set(R.drawn.map((d,m)=>m!==j&&d?d.id:null));$$("option",s2).forEach(o=>{o.disabled=!!o.value&&used.has(o.value)})});
+  const L=$("#leggi");if(L)L.disabled=!sp().pos.every((p,j)=>drawnAt(j));layoutSpread()}
+ else if(t.name==="filt"){filt=t.value;buildGrid()}
+ else if(t.id==="cn"||t.id==="cs")comb()});
+const dEl=$("#scheda");
+dEl.addEventListener("click",e=>{if(e.target===dEl)dEl.close()});
+dEl.addEventListener("close",()=>{if(location.hash.startsWith("#carta-"))try{history.replaceState(null,"","#mazzo")}catch(e){}});
+dEl.addEventListener("keydown",e=>{if(e.key==="ArrowLeft"||e.key==="ArrowRight"){const c=BY[dlg.id];if(!c||e.target.tagName==="SELECT")return;dlg={id:CARDS[(c.i+(e.key==="ArrowRight"?1:77))%78].id,r:false};renderCard()}});
+addEventListener("hashchange",route);
+addEventListener("claude:export",e=>{try{e.detail.setRows("#grid",CARDS.map(c=>({"Carta":fullName(c),"Nome inglese":enName(c),"Gruppo":c.maj?"Arcani maggiori":SUITS[c.suit].name,"Numero":numLabel(c),"Elemento":c.el,"Corrispondenza":c.astro,"Parole chiave dritta":c.ku,"Parole chiave rovesciata":c.kr,"Significato dritta":c.up,"Significato rovesciata":c.rv,"Amore":c.amo,"Lavoro":c.lav,"Consiglio":c.con,"Immagine":c.sym})))}catch(err){}});
+
+/* ---------- avvio ---------- */
+function start(d){
+ if(d&&d.R&&Array.isArray(d.R.deck)&&d.R.deck.length===78)R=Object.assign({copy:""},d.R);else newReading();
+ decorate();
+ const ro=new ResizeObserver(()=>{const w=$("#spreadwrap").clientWidth;if(w&&Math.abs(w-lastW)>1){lastW=w;layoutSpread()}});ro.observe($("#spreadwrap"));
+ renderDeck();renderPanel();route();
+}
+const HOT=window.claude&&window.claude.hot;
+try{HOT&&HOT.snapshot&&HOT.snapshot(()=>({R}))}catch(e){}
+if(HOT&&HOT.ready)HOT.ready(start);else start(HOT&&HOT.data||{});
+}
+if("serviceWorker" in navigator&&!window.claude&&(location.protocol==="https:"||location.hostname==="localhost"))addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
+</script>
+</body>
+</html>
